@@ -1,0 +1,36 @@
+begin;
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+create table public.tenants (id uuid primary key default gen_random_uuid(), name text not null check(length(name) between 1 and 150), active boolean not null default true, created_at timestamptz not null default now());
+create table public.organizations (id uuid primary key default gen_random_uuid(), tenant_id uuid not null references public.tenants(id), parent_id uuid, kind text not null check(kind in ('district','school','class','program')), name text not null check(length(name) between 1 and 150), unique(tenant_id,id), foreign key(tenant_id,parent_id) references public.organizations(tenant_id,id), check(parent_id is distinct from id));
+create table public.memberships (id uuid primary key default gen_random_uuid(), tenant_id uuid not null references public.tenants(id), user_id uuid not null references auth.users(id), organization_id uuid not null, role text not null check(role in ('student','teacher','parent','school_admin','district_admin','instructional_admin','content_author','content_reviewer','platform_admin','platform_support')), active boolean not null default true, unique(tenant_id,id), unique(tenant_id,user_id,organization_id,role), foreign key(tenant_id,organization_id) references public.organizations(tenant_id,id));
+create index memberships_user on public.memberships(user_id,active,tenant_id);
+create table public.enrollments (id uuid primary key default gen_random_uuid(), tenant_id uuid not null references public.tenants(id), student_membership_id uuid not null, school_id uuid not null, class_id uuid not null, grade smallint not null check(grade between 1 and 5), term text not null, active boolean not null default true, foreign key(tenant_id,student_membership_id) references public.memberships(tenant_id,id), foreign key(tenant_id,school_id) references public.organizations(tenant_id,id), foreign key(tenant_id,class_id) references public.organizations(tenant_id,id), unique(tenant_id,student_membership_id,term));
+create unique index one_active_enrollment on public.enrollments(student_membership_id) where active;
+create table public.guardian_links (tenant_id uuid not null references public.tenants(id), guardian_membership_id uuid not null, student_membership_id uuid not null, authorized boolean not null default false, primary key(tenant_id,guardian_membership_id,student_membership_id), foreign key(tenant_id,guardian_membership_id) references public.memberships(tenant_id,id), foreign key(tenant_id,student_membership_id) references public.memberships(tenant_id,id), check(guardian_membership_id<>student_membership_id));
+create table public.preferences (tenant_id uuid not null references public.tenants(id), user_id uuid not null references auth.users(id), surface text not null check(surface in ('student','adult')), theme text not null, large_text boolean not null default false, reduced_motion boolean not null default false, high_contrast boolean not null default false, density text not null default 'comfortable' check(density in ('comfortable','compact')), primary key(tenant_id,user_id,surface), check((surface='student' and theme in ('ocean','garden','galaxy','candy','treasure','dark','contrast') and density='comfortable') or (surface='adult' and theme in ('professional','navy','forest','dark','contrast'))));
+create table public.audit_events (id uuid primary key default gen_random_uuid(), tenant_id uuid not null references public.tenants(id), actor uuid references auth.users(id), action text not null, target_id uuid, created_at timestamptz not null default now());
+-- Helpers are private, fully qualified and only return scope checks for the caller.
+create function private.has_tenant(t uuid) returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.memberships m join public.tenants n on n.id=m.tenant_id where m.user_id=auth.uid() and m.tenant_id=t and m.active and n.active) $$;
+create function private.has_surface(t uuid,s text) returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.memberships m join public.tenants n on n.id=m.tenant_id where m.user_id=auth.uid() and m.tenant_id=t and m.active and n.active and ((s='student' and m.role='student') or (s='adult' and m.role<>'student'))) $$;
+revoke all on function private.has_tenant(uuid),private.has_surface(uuid,text) from public,anon,authenticated;
+grant usage on schema private to authenticated;
+grant execute on function private.has_tenant(uuid),private.has_surface(uuid,text) to authenticated;
+alter table public.tenants enable row level security;
+alter table public.organizations enable row level security;
+alter table public.memberships enable row level security;
+alter table public.enrollments enable row level security;
+alter table public.guardian_links enable row level security;
+alter table public.preferences enable row level security;
+alter table public.audit_events enable row level security;
+revoke all on public.tenants,public.organizations,public.memberships,public.enrollments,public.guardian_links,public.preferences,public.audit_events from anon,authenticated;
+grant select on public.tenants,public.memberships to authenticated;
+grant select,insert,update on public.preferences to authenticated;
+create policy tenant_read on public.tenants for select to authenticated using (active and private.has_tenant(id));
+create policy membership_self on public.memberships for select to authenticated using (active and user_id=auth.uid() and private.has_tenant(tenant_id));
+create policy preferences_read on public.preferences for select to authenticated using (user_id=auth.uid() and private.has_surface(tenant_id,surface));
+create policy preferences_insert on public.preferences for insert to authenticated with check (user_id=auth.uid() and private.has_surface(tenant_id,surface));
+create policy preferences_update on public.preferences for update to authenticated using (user_id=auth.uid() and private.has_surface(tenant_id,surface)) with check (user_id=auth.uid() and private.has_surface(tenant_id,surface));
+grant select,insert,update on public.tenants,public.organizations,public.memberships,public.enrollments,public.guardian_links to service_role;
+-- All other data is closed until a purpose-specific policy/RPC exists. Provision only through local seed or reviewed admin process.
+commit;

@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import {Brand} from './brand';
+import type {Preferences} from '@/lib/theme/preferences';
+import {signOut} from '@/app/login/actions';
+export function Shell({kind,p,membership,children}:{kind:'student'|'adult';p:Preferences;membership:string;children:React.ReactNode}){return <main id="main" className={kind} data-theme={p.high_contrast?'contrast':p.theme} data-large={p.large_text} data-reduced={p.reduced_motion} data-density={kind==='adult'?p.density:'comfortable'}><header className="topbar"><Link className="brand" href={`/${kind}?membership=${membership}`}><Brand/>Funancial Literacy</Link><nav aria-label="Workspace"><Link href={`/settings?membership=${membership}`}>Appearance</Link><Link href="/workspace">Switch workspace</Link><form action={signOut}><button className="secondary">Sign out</button></form></nav></header><section className="content">{children}</section></main>}

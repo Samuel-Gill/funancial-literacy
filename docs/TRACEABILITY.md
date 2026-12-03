@@ -1,0 +1,24 @@
+# Requirements coverage and phase gates
+
+Source priority: supplied PRD for functional scope; master prompt for architecture; Grade 1 workbook for supplementary practice. No material contradictions requiring a scope change identified in this initial slice. Full per-requirement mapping remains a Phase 0 task.
+
+| Source areas | Initial implementation | Remaining gate |
+|---|---|---|
+| PRD 3–6, prompt 7–9 | Tenant, membership, organizations, enrollment, guardian link, auth sign-in, restricted database grants | Run local tests; MFA, login adapters, CSV, lifecycle, provisioning and audit |
+| PRD 7–10, prompt 13–15 | 17 versioned public draft Grade 1 practice questions | Content CMS, assignment/attempt engine, Budget Bay, assessments, teacher rubric, full curriculum |
+| PRD 11–12, prompt 16–17 | Practice response and counts only | Versioned mastery, confidence, alerts, intervention and game levels |
+| PRD 13–14, prompt 18–21 | No reward or avatar transactions yet | Atomic ledger, inventory, achievements, avatar renderer, concurrency tests |
+| PRD 15–18, prompt 10–11, 27 | Student map and separate adult workspace; scoped teacher/parent practice counts | Full educator/family/district/admin functionality |
+| PRD 19–22, prompt 22,25–28 | Initial private practice content and two RPCs | Publishing, API contracts, queues, reporting, notifications |
+| PRD 23–25, prompt 23–24,29–42 | RLS draft, theme contrast tests, offline public fallback and basic security headers | Full privacy/security/accessibility audit, offline sync, operational readiness |
+| Prompt 12 | Theme settings and replaceable registry | System appearance, accents, branding policy, multilingual settings |
+| PRD 26–33, prompt 43–48 | Foundation and documentation, local commands, synthetic practice | Complete vertical slice and phase gate reviews |
+
+## Workbook mapping
+See `public/content/grade1-practice-v1.json` for every question's page, skill, source alignment string and instructional feedback. Draft content adapted from pages 3, 5, 7, 8, 11, 12, 14, 16, 17, 20, 25, 27, 32, 34, 38, 43, 44. Page 7 ten-frame informs the visual counting interaction. Pages 45–48 inspire the separate standalone shop preview. Workbook codes are not verified official mappings. Open-response, drawing and roleplay items require accessible teacher-reviewed rubric workflows, not automatic correctness claims.
+
+## Tests / evidence
+- `node --test tests/*.test.mjs` executed: five tests passed (palette token contrast, theme fallback, item data integrity, seed presence, worker cache policy). These are narrow unit/static checks, not a WCAG or security certification.
+- npm registry lookup failed with EAI_AGAIN DNS error; dependencies not installed. Next.js build, TypeScript, lint, browser tests and full accessibility checks not executed.
+- Docker, Supabase CLI and psql not available; migrations and local integration suite not executed. Do not use real student data until executed and reviewed.
+- Production deployment not performed. No URL or credentials generated.

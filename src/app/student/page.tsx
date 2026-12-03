@@ -1,0 +1,8 @@
+import {requireMembership} from '@/lib/auth/context';
+import {preferences} from '@/lib/theme/preferences';
+import {Shell} from '@/components/shell';
+import {Brand} from '@/components/brand';
+import Link from 'next/link';
+import items from '../../../public/content/grade1-practice-v1.json';
+export const dynamic='force-dynamic';
+export default async function Student({searchParams}:{searchParams:Promise<{membership?:string}>}){const {membership}=await searchParams;const {client,user,m}=await requireMembership(membership,'student');const p=await preferences(client,user.id,m.tenant_id,'student');const {data,error}=await client.rpc('practice_progress',{p_membership:m.id});if(error)throw Error('Cannot load progress');const progress=data?.[0];return <Shell kind="student" p={p} membership={m.id}><div className="student-welcome"><div><p className="eyebrow">YOUR ADVENTURE</p><h1>Ready to explore?</h1><p>Make it Make Cents!</p><p>{progress?`${progress.activities} of ${items.length} activities explored`:'More learning adventures are coming.'}</p>{progress&&<Link className="button" href={`/student/practice?membership=${m.id}`}>Start exploring →</Link>}</div><Brand mascot/></div><h2>Money Map</h2>{progress?<div className="map">{items.map((x,i)=><article key={x.id} className="map-stop"><span className="stop-number" aria-hidden="true">{i+1}</span><h3>{x.title}</h3><Link className="button" href={`/student/practice?membership=${m.id}&item=${x.id}`}>Play</Link></article>)}</div>:<p>No Grade 1 practice assigned to this enrollment.</p>}<p className="notice">Development release: draft practice, not mastery. Change rewards, full missions and avatar shop are not enabled yet.</p></Shell>}

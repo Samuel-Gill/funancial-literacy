@@ -1,0 +1,312 @@
+[
+  {
+    "id": "money-purpose",
+    "version": 1,
+    "title": "What is money?",
+    "page": 3,
+    "standards": [
+      "17.3.K-2.A"
+    ],
+    "skill": "money-purpose",
+    "prompt": "Which can people use to pay at a shop?",
+    "choices": [
+      "Coins",
+      "Leaves",
+      "Rocks"
+    ],
+    "answer": "Coins",
+    "feedback": "Coins and bills are forms of money."
+  },
+  {
+    "id": "penny-parade",
+    "version": 1,
+    "title": "Penny Parade",
+    "page": 5,
+    "standards": [
+      "CC.2.1.1.B.1"
+    ],
+    "skill": "count-pennies",
+    "prompt": "Count the pennies. How many cents?",
+    "choices": [
+      "3",
+      "5",
+      "8"
+    ],
+    "answer": "5",
+    "feedback": "Each penny is worth one cent.",
+    "coins": 5
+  },
+  {
+    "id": "ten-frame",
+    "version": 1,
+    "title": "Ten-Penny Treasure",
+    "page": 7,
+    "standards": [
+      "CC.2.1.1.B.1"
+    ],
+    "skill": "count-pennies",
+    "prompt": "How many pennies fill this ten-frame?",
+    "choices": [
+      "6",
+      "9",
+      "10"
+    ],
+    "answer": "10",
+    "feedback": "Two rows of five make ten.",
+    "coins": 10,
+    "frame": true
+  },
+  {
+    "id": "compare-pennies",
+    "version": 1,
+    "title": "Count and Compare",
+    "page": 8,
+    "standards": [
+      "CC.2.1.1.B.1"
+    ],
+    "skill": "compare-money",
+    "prompt": "Which group has more cents?",
+    "choices": [
+      "Group A: 4 pennies",
+      "Group B: 7 pennies"
+    ],
+    "answer": "Group B: 7 pennies",
+    "feedback": "Seven is more than four."
+  },
+  {
+    "id": "add-pennies",
+    "version": 1,
+    "title": "Penny Addition",
+    "page": 11,
+    "standards": [
+      "CC.2.2.1.A.1"
+    ],
+    "skill": "add-money",
+    "prompt": "You have 3 pennies and get 2 more. How many cents now?",
+    "choices": [
+      "2",
+      "5",
+      "6"
+    ],
+    "answer": "5",
+    "feedback": "Three plus two makes five."
+  },
+  {
+    "id": "spend-pennies",
+    "version": 1,
+    "title": "Penny Take-Away",
+    "page": 12,
+    "standards": [
+      "CC.2.2.1.A.1",
+      "17.3.K-2.C"
+    ],
+    "skill": "subtract-money",
+    "prompt": "You have 7 pennies and spend 2. How many are left?",
+    "choices": [
+      "5",
+      "7",
+      "9"
+    ],
+    "answer": "5",
+    "feedback": "Seven minus two leaves five."
+  },
+  {
+    "id": "needs",
+    "version": 1,
+    "title": "Needs Help Us",
+    "page": 14,
+    "standards": [
+      "17.3.K-2.A"
+    ],
+    "skill": "needs-wants",
+    "prompt": "Which is something people need to stay well?",
+    "choices": [
+      "Extra toy",
+      "Clean water",
+      "Sticker"
+    ],
+    "answer": "Clean water",
+    "feedback": "Clean water helps people stay healthy."
+  },
+  {
+    "id": "writing-sort",
+    "version": 1,
+    "title": "Need or Want Sort",
+    "page": 16,
+    "standards": [
+      "17.3.K-2.A"
+    ],
+    "skill": "needs-wants",
+    "prompt": "You are writing a story on paper. Which tool do you need?",
+    "choices": [
+      "Toy car",
+      "Ball",
+      "Pencil"
+    ],
+    "answer": "Pencil",
+    "feedback": "A pencil helps with this task. Needs depend on the situation."
+  },
+  {
+    "id": "five-dollars",
+    "version": 1,
+    "title": "Numero Has Five",
+    "page": 17,
+    "standards": [
+      "17.1.K-2.B",
+      "17.3.K-2.A"
+    ],
+    "skill": "limited-resources",
+    "prompt": "Numero has $5. A book is $4 and a toy is $5. Can Numero buy both?",
+    "choices": [
+      "Yes",
+      "No"
+    ],
+    "answer": "No",
+    "feedback": "Both cost $9 together. Numero can choose either one, not both."
+  },
+  {
+    "id": "people-work",
+    "version": 1,
+    "title": "People Work",
+    "page": 20,
+    "standards": [
+      "17.2.K-2.A",
+      "17.2.K-2.C"
+    ],
+    "skill": "work-income",
+    "prompt": "Who makes bread as part of their job?",
+    "choices": [
+      "Baker",
+      "Teacher",
+      "Builder"
+    ],
+    "answer": "Baker",
+    "feedback": "A baker makes bread."
+  },
+  {
+    "id": "money-in-out",
+    "version": 1,
+    "title": "Money In, Money Out",
+    "page": 25,
+    "standards": [
+      "17.3.K-2.C"
+    ],
+    "skill": "cash-flow",
+    "prompt": "You buy a $1 pencil. Is money coming in or going out?",
+    "choices": [
+      "In",
+      "Out"
+    ],
+    "answer": "Out",
+    "feedback": "Spending sends money out."
+  },
+  {
+    "id": "price-detective",
+    "version": 1,
+    "title": "Which Price Is Less?",
+    "page": 27,
+    "standards": [
+      "17.3.K-2.A"
+    ],
+    "skill": "compare-prices",
+    "prompt": "The same pencil costs $2 at one shop and $3 at another. Which price is lower?",
+    "choices": [
+      "$2",
+      "$3"
+    ],
+    "answer": "$2",
+    "feedback": "Two dollars is less than three dollars."
+  },
+  {
+    "id": "goal-path",
+    "version": 1,
+    "title": "Color My Goal Path",
+    "page": 32,
+    "standards": [
+      "17.1.K-2.A",
+      "CC.2.1.1.B.1"
+    ],
+    "skill": "save-goal",
+    "prompt": "You save $1 each day for five days. How much have you saved?",
+    "choices": [
+      "$1",
+      "$4",
+      "$5"
+    ],
+    "answer": "$5",
+    "feedback": "Five groups of one dollar make five dollars."
+  },
+  {
+    "id": "money-plan",
+    "version": 1,
+    "title": "My Money Plan",
+    "page": 34,
+    "standards": [
+      "17.3.K-2.D",
+      "CC.2.2.1.A.1"
+    ],
+    "skill": "budget-plan",
+    "prompt": "You have $6. Spend $2 and save $3. How much can you share if you use all six dollars?",
+    "choices": [
+      "$1",
+      "$2",
+      "$3"
+    ],
+    "answer": "$1",
+    "feedback": "Two plus three plus one equals six."
+  },
+  {
+    "id": "bank",
+    "version": 1,
+    "title": "Put In and Take Out",
+    "page": 38,
+    "standards": [
+      "17.1.K-2.F",
+      "CC.2.2.1.A.1"
+    ],
+    "skill": "banking-intro",
+    "prompt": "Start with $5 in a pretend account. Put in $2, then take out $3. What is left?",
+    "choices": [
+      "$4",
+      "$7",
+      "$10"
+    ],
+    "answer": "$4",
+    "feedback": "Five plus two is seven. Seven minus three is four."
+  },
+  {
+    "id": "safe-money",
+    "version": 1,
+    "title": "Safe or Risky?",
+    "page": 43,
+    "standards": [
+      "17.5.K-2.A",
+      "17.5.K-2.B"
+    ],
+    "skill": "risk-awareness",
+    "prompt": "Which is a safer way to carry pretend money?",
+    "choices": [
+      "Closed pouch",
+      "Loose in your hand"
+    ],
+    "answer": "Closed pouch",
+    "feedback": "A closed pouch helps keep money from falling out."
+  },
+  {
+    "id": "private-info",
+    "version": 1,
+    "title": "Private Information",
+    "page": 44,
+    "standards": [
+      "17.5.K-2.H"
+    ],
+    "skill": "privacy-safety",
+    "prompt": "Which should you keep private from strangers?",
+    "choices": [
+      "Favorite color",
+      "Password"
+    ],
+    "answer": "Password",
+    "feedback": "Keep passwords private. Ask a trusted adult for help if someone requests one."
+  }
+]

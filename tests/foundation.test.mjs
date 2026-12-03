@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {themes,ratio,resolveTheme} from '../src/lib/theme/palette.mjs';
+const items=JSON.parse(readFileSync(new URL('../public/content/grade1-practice-v1.json',import.meta.url),'utf8'));
+test('theme foreground combinations meet normal text AA contrast',()=>{for(const [id,t] of Object.entries(themes)){for(const [a,b] of [['ink','bg'],['ink','surface'],['ink','soft'],['muted','bg'],['muted','surface'],['onAccent','accent']])assert.ok(ratio(t[a],t[b])>=4.5,`${id}: ${a}/${b}`);}});
+test('invalid or wrong-role theme resolves safely',()=>{assert.equal(resolveTheme('navy','student'),'ocean');assert.equal(resolveTheme('toString','adult'),'professional');assert.equal(resolveTheme('galaxy','adult',true),'contrast');assert.equal(resolveTheme('dark','student'),'dark');});
+test('practice content IDs, version, answer and references are valid',()=>{assert.equal(items.length,17);assert.equal(new Set(items.map(i=>i.id)).size,items.length);for(const i of items){assert.equal(i.version,1);assert.ok(i.choices.includes(i.answer));assert.equal(new Set(i.choices).size,i.choices.length);assert.ok(i.page>=1&&i.page<=50);assert.ok(i.standards.length);assert.ok(i.feedback);}});
+test('practice data and SQL migration include matching item/version/answer',()=>{const sql=readFileSync(new URL('../supabase/migrations/202612030002_practice.sql',import.meta.url),'utf8');for(const i of items){assert.ok(sql.includes(`values('${i.id}',1,`));assert.ok(sql.includes(`'${i.answer.replaceAll("'","''")}');`));}});
+test('public service worker has no authenticated response cache',()=>{const sw=readFileSync(new URL('../public/sw.js',import.meta.url),'utf8');assert.ok(sw.includes("cache.add('/offline.html')"));assert.ok(!sw.includes('cache.put('));});
