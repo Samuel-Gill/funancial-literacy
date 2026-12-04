@@ -84,6 +84,7 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
         </article>
       </section>
 
+      <section className="panel"><h2>My tasks</h2><p>See what your teacher has assigned, send your answers and read your feedback.</p><Link className="button" href={`/learning?membership=${m.id}`}>Open my tasks</Link></section>
       <h2>Money Map</h2>
       {progress ? (
         <div className="map">
@@ -105,7 +106,7 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
       )}
 
       <p className="notice">
-        V0.2 foundation: branded student experience enabled. Change rewards, full missions and avatar shop are
+        V0.3 foundation: branded student experience enabled. Change rewards, full missions and avatar shop are
         still planned for later versions.
       </p>
     </Shell>

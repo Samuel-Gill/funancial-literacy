@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import {learningUrl} from '@/lib/learning/types';
 import {requireMembership} from '@/lib/auth/context';
 import {preferences} from '@/lib/theme/preferences';
 import {Shell} from '@/components/shell';
@@ -76,6 +78,7 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
         <Brand mascot width={250} height={200} className="workspace-mascot" />
       </div>
 
+      {(teacher || parent) && <section className="panel"><h2>{teacher?'Teaching tools':'Your children’s assignments'}</h2><div className="actions">{teacher?<><Link className="button" href={learningUrl(m.id,{view:'create'})}>+ Create assignment</Link><Link className="button secondary" href={learningUrl(m.id,{view:'students'})}>My students</Link><Link className="button secondary" href={learningUrl(m.id)}>Assignments</Link><Link className="button secondary" href={learningUrl(m.id,{view:'review'})}>Review work</Link><Link className="button secondary" href={learningUrl(m.id,{view:'library'})}>Activity library</Link></>:<Link className="button" href={learningUrl(m.id)}>View child assignments and feedback</Link>}</div></section>}
       {teacher && (
         <>
           <div className="tiles">
@@ -121,7 +124,7 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
                     {roster.map((row) => (
                       <tr key={row.student_membership_id}>
                         <td>
-                          <strong>{row.learner_name}</strong>
+                          <strong><Link href={learningUrl(m.id,{view:'students',student:row.student_membership_id})}>{row.learner_name}</Link></strong>
                         </td>
                         <td>{row.grade}</td>
                         <td>{row.activities}</td>
@@ -177,7 +180,7 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
                   <article key={item.title} className="list-card">
                     <h3>{item.title}</h3>
                     <p>{item.description}</p>
-                    <p className="fine">{item.cta}</p>
+                    {item.title==='Assign digital practice'?<Link href={learningUrl(m.id,{view:'library'})}>Open practice library</Link>:<p className="fine">Suggested teaching idea</p>}
                   </article>
                 ))}
               </div>
@@ -281,8 +284,7 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
       )}
 
       <p className="notice">
-        V0.2 includes branded assets, dedicated teacher and parent portal content, readable learner names and
-        role-specific summaries. Assignments, reports, messaging and full intervention workflows remain planned.
+        V0.3 adds online Grade 1 assignments, submission review and feedback. Reports, messaging and full intervention workflows remain planned.
       </p>
     </Shell>
   );
