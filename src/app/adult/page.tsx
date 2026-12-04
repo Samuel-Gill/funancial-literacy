@@ -93,7 +93,7 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
               </p>
             </article>
             <article>
-              <h2>Validated next step</h2>
+              <h2>Suggested teaching focus</h2>
               <p>Focus first on coin counting, needs vs wants and simple price comparison conversations.</p>
             </article>
           </div>
@@ -135,7 +135,7 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
                 </table>
               </div>
             ) : (
-              <p>No authorized Grade 1 learners.</p>
+              <p>No authorized learners.</p>
             )}
           </section>
 

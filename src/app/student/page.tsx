@@ -27,7 +27,7 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
     grade: 1,
     activities: 0,
     correct_activities: 0,
-    learning_goal: 'Save for a classroom celebration',
+    learning_goal: null,
   }) as StudentSnapshot;
 
   const progressResult = await client.rpc('practice_progress', {p_membership: m.id});
@@ -55,9 +55,9 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
             <p className="fine">Goal: {snapshot.learning_goal ?? 'Keep practicing one step at a time.'}</p>
           </div>
           <div className="actions">
-            <Link className="button" href={`/student/practice?membership=${m.id}`}>
+            {progress && <Link className="button" href={`/student/practice?membership=${m.id}`}>
               Start exploring →
-            </Link>
+            </Link>}
             <Link className="secondary" href={`/settings?membership=${m.id}`}>
               Change theme
             </Link>
@@ -93,7 +93,7 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
                 {i + 1}
               </span>
               <h3>{x.title}</h3>
-              <p className="fine">Workbook page {x.workbook_page} · {x.skill}</p>
+              <p className="fine">Workbook page {x.page} · {x.skill}</p>
               <Link className="button" href={`/student/practice?membership=${m.id}&item=${x.id}`}>
                 Play
               </Link>
