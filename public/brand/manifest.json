@@ -1,1 +1,12 @@
-{"logo":{"path":"/brand/logo-placeholder.svg","alt":"Funancial Literacy — temporary symbol","status":"placeholder"},"mascot":{"path":"/brand/mascot-placeholder.svg","alt":"Temporary smiling math symbol; not final Numero artwork","status":"placeholder"}}
+{
+  "logo": {
+    "path": "/brand/logo-round.png",
+    "alt": "Funancial Literacy circular brand badge with the Numero zero mascot and the slogan Make it Make Cents!",
+    "status": "approved"
+  },
+  "mascot": {
+    "path": "/brand/mascot-hero.png",
+    "alt": "Numero zero mascot smiling with a calculator, coins and piggy bank",
+    "status": "approved"
+  }
+}

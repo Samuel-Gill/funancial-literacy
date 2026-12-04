@@ -1,3 +1,43 @@
 import Image from 'next/image';
 import registry from '../../public/brand/manifest.json';
-export function Brand({mascot=false}:{mascot?:boolean}){const asset=mascot?registry.mascot:registry.logo;return <Image src={asset.path} alt={asset.alt} width={mascot?96:48} height={mascot?96:48} className={mascot?'mascot':'brand-mark'}/>;}
+
+type BrandAsset = {
+  path: string;
+  alt: string;
+};
+
+type Manifest = {
+  logo: BrandAsset;
+  mascot: BrandAsset;
+};
+
+const assets = registry as Manifest;
+
+export function Brand({
+  mascot = false,
+  width,
+  height,
+  className,
+  priority,
+}: {
+  mascot?: boolean;
+  width?: number;
+  height?: number;
+  className?: string;
+  priority?: boolean;
+}) {
+  const asset = mascot ? assets.mascot : assets.logo;
+  const resolvedWidth = width ?? (mascot ? 300 : 60);
+  const resolvedHeight = height ?? (mascot ? 250 : 60);
+
+  return (
+    <Image
+      src={asset.path}
+      alt={asset.alt}
+      width={resolvedWidth}
+      height={resolvedHeight}
+      priority={priority}
+      className={className ?? (mascot ? 'mascot' : 'brand-mark')}
+    />
+  );
+}

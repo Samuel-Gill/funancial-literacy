@@ -4,5 +4,110 @@ import {Shell} from '@/components/shell';
 import {Brand} from '@/components/brand';
 import Link from 'next/link';
 import items from '../../../public/content/grade1-practice-v1.json';
-export const dynamic='force-dynamic';
-export default async function Student({searchParams}:{searchParams:Promise<{membership?:string}>}){const {membership}=await searchParams;const {client,user,m}=await requireMembership(membership,'student');const p=await preferences(client,user.id,m.tenant_id,'student');const {data,error}=await client.rpc('practice_progress',{p_membership:m.id});if(error)throw Error('Cannot load progress');const progress=data?.[0];return <Shell kind="student" p={p} membership={m.id}><div className="student-welcome"><div><p className="eyebrow">YOUR ADVENTURE</p><h1>Ready to explore?</h1><p>Make it Make Cents!</p><p>{progress?`${progress.activities} of ${items.length} activities explored`:'More learning adventures are coming.'}</p>{progress&&<Link className="button" href={`/student/practice?membership=${m.id}`}>Start exploring →</Link>}</div><Brand mascot/></div><h2>Money Map</h2>{progress?<div className="map">{items.map((x,i)=><article key={x.id} className="map-stop"><span className="stop-number" aria-hidden="true">{i+1}</span><h3>{x.title}</h3><Link className="button" href={`/student/practice?membership=${m.id}&item=${x.id}`}>Play</Link></article>)}</div>:<p>No Grade 1 practice assigned to this enrollment.</p>}<p className="notice">Development release: draft practice, not mastery. Change rewards, full missions and avatar shop are not enabled yet.</p></Shell>}
+
+export const dynamic = 'force-dynamic';
+
+type StudentSnapshot = {
+  display_name: string;
+  grade: number;
+  activities: number;
+  correct_activities: number;
+  learning_goal: string | null;
+};
+
+export default async function Student({searchParams}: {searchParams: Promise<{membership?: string}>}) {
+  const {membership} = await searchParams;
+  const {client, user, m} = await requireMembership(membership, 'student');
+  const p = await preferences(client, user.id, m.tenant_id, 'student');
+
+  const snapshotResult = await client.rpc('student_home_overview', {p_membership: m.id});
+  if (snapshotResult.error) throw Error('Cannot load student snapshot');
+  const snapshot = (snapshotResult.data?.[0] ?? {
+    display_name: 'Money Explorer',
+    grade: 1,
+    activities: 0,
+    correct_activities: 0,
+    learning_goal: 'Save for a classroom celebration',
+  }) as StudentSnapshot;
+
+  const progressResult = await client.rpc('practice_progress', {p_membership: m.id});
+  if (progressResult.error) throw Error('Cannot load progress');
+  const progress = progressResult.data?.[0];
+  const percent = Math.min(100, Math.round(((snapshot.correct_activities || 0) / items.length) * 100));
+
+  return (
+    <Shell kind="student" p={p} membership={m.id}>
+      <div className="student-welcome branded-panel">
+        <div>
+          <p className="eyebrow">YOUR ADVENTURE</p>
+          <h1>Hey {snapshot.display_name}!</h1>
+          <p className="lead">Ready to explore earning, saving, spending and sharing?</p>
+          <p>
+            You have discovered <strong>{progress?.activities ?? 0}</strong> of <strong>{items.length}</strong>{' '}
+            Grade 1 activities and solved <strong>{snapshot.correct_activities}</strong> correctly at least once.
+          </p>
+          <div className="progress-card">
+            <div className="progress-row">
+              <span>Adventure progress</span>
+              <strong>{percent}%</strong>
+            </div>
+            <progress max={items.length} value={snapshot.correct_activities} />
+            <p className="fine">Goal: {snapshot.learning_goal ?? 'Keep practicing one step at a time.'}</p>
+          </div>
+          <div className="actions">
+            <Link className="button" href={`/student/practice?membership=${m.id}`}>
+              Start exploring →
+            </Link>
+            <Link className="secondary" href={`/settings?membership=${m.id}`}>
+              Change theme
+            </Link>
+          </div>
+        </div>
+        <Brand mascot width={420} height={330} priority />
+      </div>
+
+      <section className="tiles feature-grid">
+        <article>
+          <span className="tile-icon">🪙</span>
+          <h2>Coin counting</h2>
+          <p>Practice pennies, compare amounts and build money confidence with hands-on choices.</p>
+        </article>
+        <article>
+          <span className="tile-icon">🐷</span>
+          <h2>Savings goals</h2>
+          <p>Discover how small steps can add up when you plan and save for something important.</p>
+        </article>
+        <article>
+          <span className="tile-icon">🧮</span>
+          <h2>Smart choices</h2>
+          <p>Use prices, needs and wants, and simple math to make thoughtful money decisions.</p>
+        </article>
+      </section>
+
+      <h2>Money Map</h2>
+      {progress ? (
+        <div className="map">
+          {items.map((x, i) => (
+            <article key={x.id} className="map-stop">
+              <span className="stop-number" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3>{x.title}</h3>
+              <p className="fine">Workbook page {x.workbook_page} · {x.skill}</p>
+              <Link className="button" href={`/student/practice?membership=${m.id}&item=${x.id}`}>
+                Play
+              </Link>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p>No Grade 1 practice assigned to this enrollment.</p>
+      )}
+
+      <p className="notice">
+        V0.2 foundation: branded student experience enabled. Change rewards, full missions and avatar shop are
+        still planned for later versions.
+      </p>
+    </Shell>
+  );
+}

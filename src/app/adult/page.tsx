@@ -1,5 +1,289 @@
 import {requireMembership} from '@/lib/auth/context';
 import {preferences} from '@/lib/theme/preferences';
 import {Shell} from '@/components/shell';
-export const dynamic='force-dynamic';
-export default async function Adult({searchParams}:{searchParams:Promise<{membership?:string}>}){const {membership}=await searchParams;const {client,user,m}=await requireMembership(membership,'adult');const p=await preferences(client,user.id,m.tenant_id,'adult');const canSee=['teacher','parent'].includes(m.role);const result=canSee?await client.rpc('practice_progress',{p_membership:m.id}):null;if(result?.error)throw Error('Cannot load scoped progress');const rows=(result?.data??[]) as {student_membership_id:string;activities:number;correct_activities:number}[];return <Shell kind="adult" p={p} membership={m.id}><p className="eyebrow">{m.role.replaceAll('_',' ')}</p><h1>{m.tenants?.name??'Your organization'}</h1><p className="lead">Your professional workspace</p><div className="tiles"><article><h2>Access</h2><p>Active membership verified.</p></article><article><h2>Grade 1 practice</h2><p>{canSee?`${rows.length} authorized learners`:'Not enabled for this role yet.'}</p></article><article><h2>Mastery and interventions</h2><p>Planned after validated learning evidence workflows.</p></article></div>{canSee&&<section className="panel"><h2>Practice progress</h2><p>Practice counts include assisted retries. They are not proficiency measures.</p>{rows.length?<div className="table-scroll"><table><thead><tr><th>Learner reference</th><th>Activities tried</th><th>Activities answered correctly at least once</th></tr></thead><tbody>{rows.map(row=><tr key={row.student_membership_id}><td>{row.student_membership_id}</td><td>{row.activities}</td><td>{row.correct_activities}</td></tr>)}</tbody></table></div>:<p>No authorized Grade 1 learners.</p>}</section>}<p className="notice">Synthetic accounts only. Full rostering, assignments, reports and administrative actions are not implemented.</p></Shell>}
+import {Brand} from '@/components/brand';
+import {familyActivities, familyTips, teacherQuickActions, teacherToolkit} from '@/lib/content/dashboard';
+
+export const dynamic = 'force-dynamic';
+
+type TeacherRow = {
+  student_membership_id: string;
+  learner_name: string;
+  grade: number;
+  activities: number;
+  correct_activities: number;
+  last_activity: string | null;
+  recommended_next_step: string;
+};
+
+type SkillRow = {
+  skill: string;
+  learners_attempted: number;
+  total_attempts: number;
+  correct_attempts: number;
+};
+
+type ParentRow = {
+  student_membership_id: string;
+  learner_name: string;
+  grade: number;
+  activities: number;
+  correct_activities: number;
+  last_activity: string | null;
+  learning_goal: string | null;
+};
+
+function roleTitle(role: string) {
+  if (role === 'teacher') return 'Teacher workspace';
+  if (role === 'parent') return 'Family workspace';
+  return 'Professional workspace';
+}
+
+function recommendationClass(row: {activities: number; correct_activities: number}) {
+  if (row.activities === 0) return 'status-pill status-pending';
+  if (row.correct_activities >= 5) return 'status-pill status-good';
+  return 'status-pill status-watch';
+}
+
+export default async function Adult({searchParams}: {searchParams: Promise<{membership?: string}>}) {
+  const {membership} = await searchParams;
+  const {client, user, m} = await requireMembership(membership, 'adult');
+  const p = await preferences(client, user.id, m.tenant_id, 'adult');
+
+  const teacher = m.role === 'teacher';
+  const parent = m.role === 'parent';
+
+  const teacherRosterResult = teacher ? await client.rpc('teacher_roster_summary', {p_membership: m.id}) : null;
+  const teacherSkillResult = teacher ? await client.rpc('teacher_skill_summary', {p_membership: m.id}) : null;
+  const parentRosterResult = parent ? await client.rpc('parent_child_summary', {p_membership: m.id}) : null;
+
+  if (teacherRosterResult?.error) throw Error('Cannot load teacher roster');
+  if (teacherSkillResult?.error) throw Error('Cannot load teacher skill summary');
+  if (parentRosterResult?.error) throw Error('Cannot load parent progress');
+
+  const roster = (teacherRosterResult?.data ?? []) as TeacherRow[];
+  const skillSummary = (teacherSkillResult?.data ?? []) as SkillRow[];
+  const familyRoster = (parentRosterResult?.data ?? []) as ParentRow[];
+
+  return (
+    <Shell kind="adult" p={p} membership={m.id}>
+      <div className="section-banner branded-panel">
+        <div>
+          <p className="eyebrow">{m.role.replaceAll('_', ' ')}</p>
+          <h1>{m.tenants?.name ?? 'Your organization'}</h1>
+          <p className="lead">{roleTitle(m.role)}</p>
+        </div>
+        <Brand mascot width={250} height={200} className="workspace-mascot" />
+      </div>
+
+      {teacher && (
+        <>
+          <div className="tiles">
+            <article>
+              <h2>Classroom snapshot</h2>
+              <p>
+                <strong>{roster.length}</strong> learners in your current scope
+              </p>
+            </article>
+            <article>
+              <h2>Practice participation</h2>
+              <p>
+                <strong>{roster.filter((row) => row.activities > 0).length}</strong> learners have attempted at
+                least one activity.
+              </p>
+            </article>
+            <article>
+              <h2>Validated next step</h2>
+              <p>Focus first on coin counting, needs vs wants and simple price comparison conversations.</p>
+            </article>
+          </div>
+
+          <section className="panel">
+            <div className="panel-header">
+              <div>
+                <h2>Class roster</h2>
+                <p>Readable learner names now replace raw membership UUIDs.</p>
+              </div>
+            </div>
+            {roster.length ? (
+              <div className="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Learner</th>
+                      <th>Grade</th>
+                      <th>Activities tried</th>
+                      <th>Correct at least once</th>
+                      <th>Recommended next step</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {roster.map((row) => (
+                      <tr key={row.student_membership_id}>
+                        <td>
+                          <strong>{row.learner_name}</strong>
+                        </td>
+                        <td>{row.grade}</td>
+                        <td>{row.activities}</td>
+                        <td>{row.correct_activities}</td>
+                        <td>
+                          <span className={recommendationClass(row)}>{row.recommended_next_step}</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p>No authorized Grade 1 learners.</p>
+            )}
+          </section>
+
+          <div className="tiles two-up">
+            <section className="panel">
+              <h2>Skill activity summary</h2>
+              {skillSummary.length ? (
+                <div className="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Skill</th>
+                        <th>Learners attempted</th>
+                        <th>Total attempts</th>
+                        <th>Correct attempts</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {skillSummary.map((row) => (
+                        <tr key={row.skill}>
+                          <td>{row.skill}</td>
+                          <td>{row.learners_attempted}</td>
+                          <td>{row.total_attempts}</td>
+                          <td>{row.correct_attempts}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p>Skill-level summaries will appear after students complete more activities.</p>
+              )}
+            </section>
+
+            <section className="panel">
+              <h2>Quick teaching moves</h2>
+              <div className="stack-list">
+                {teacherQuickActions.map((item) => (
+                  <article key={item.title} className="list-card">
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    <p className="fine">{item.cta}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          <section className="panel">
+            <h2>Workbook-connected mini-lessons</h2>
+            <div className="tiles">
+              {teacherToolkit.map((item) => (
+                <article key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.note}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+
+      {parent && (
+        <>
+          <div className="tiles">
+            <article>
+              <h2>Linked learners</h2>
+              <p>
+                <strong>{familyRoster.length}</strong> authorized child account{familyRoster.length === 1 ? '' : 's'}
+              </p>
+            </article>
+            <article>
+              <h2>Family focus</h2>
+              <p>Talk through savings, needs vs wants and simple price choices together.</p>
+            </article>
+            <article>
+              <h2>Practice reminder</h2>
+              <p>Celebrate effort. Practice counts reflect exploration and retries, not final mastery.</p>
+            </article>
+          </div>
+
+          <section className="panel">
+            <h2>Your children’s learning progress</h2>
+            {familyRoster.length ? (
+              <div className="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Learner</th>
+                      <th>Grade</th>
+                      <th>Activities tried</th>
+                      <th>Correct at least once</th>
+                      <th>Learning goal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {familyRoster.map((row) => (
+                      <tr key={row.student_membership_id}>
+                        <td>
+                          <strong>{row.learner_name}</strong>
+                        </td>
+                        <td>{row.grade}</td>
+                        <td>{row.activities}</td>
+                        <td>{row.correct_activities}</td>
+                        <td>{row.learning_goal ?? 'Keep practicing one small step at a time.'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p>No authorized linked learners.</p>
+            )}
+          </section>
+
+          <div className="tiles two-up">
+            <section className="panel">
+              <h2>This week’s family activities</h2>
+              <div className="stack-list">
+                {familyActivities.map((item) => (
+                  <article key={item.title} className="list-card">
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    <p className="fine">{item.time}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+            <section className="panel">
+              <h2>Parent guidance</h2>
+              <ul className="bullet-list">
+                {familyTips.map((tip) => (
+                  <li key={tip}>{tip}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </>
+      )}
+
+      {!teacher && !parent && (
+        <p className="notice">This role is recognized, but a specialized v0.2 dashboard has not been enabled yet.</p>
+      )}
+
+      <p className="notice">
+        V0.2 includes branded assets, dedicated teacher and parent portal content, readable learner names and
+        role-specific summaries. Assignments, reports, messaging and full intervention workflows remain planned.
+      </p>
+    </Shell>
+  );
+}
