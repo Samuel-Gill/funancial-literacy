@@ -65,7 +65,7 @@ export default async function Workspace() {
                 <h2>{copy.title}</h2>
                 <p>{m.tenants?.name ?? 'Assigned organization'}</p>
                 <p className="fine">{copy.note}</p>
-                <Link className="button" href={`/${m.role === 'student' ? 'student' : 'adult'}?membership=${m.id}`}>
+                <Link className="button" href={`/${m.role === 'student' ? 'student' : ['platform_admin','district_admin','school_admin'].includes(m.role) ? 'admin' : 'adult'}?membership=${m.id}`}>
                   {copy.cta}
                 </Link>
               </article>

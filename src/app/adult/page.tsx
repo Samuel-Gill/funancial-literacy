@@ -78,6 +78,7 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
         <Brand mascot width={250} height={200} className="workspace-mascot" />
       </div>
 
+      {['platform_admin','district_admin','school_admin'].includes(m.role)&&<section className="panel"><h2>Administrative management</h2><p>Manage authorized organizations, memberships and guardian access. Multi-factor authentication is required.</p><Link className="button" href={`/admin?membership=${m.id}`}>Open administration</Link></section>}
       {(teacher || parent) && <section className="panel"><h2>{teacher?'Teaching tools':'Your children’s assignments'}</h2><div className="actions">{teacher?<><Link className="button" href={learningUrl(m.id,{view:'create'})}>+ Create assignment</Link><Link className="button secondary" href={learningUrl(m.id,{view:'students'})}>My students</Link><Link className="button secondary" href={learningUrl(m.id)}>Assignments</Link><Link className="button secondary" href={learningUrl(m.id,{view:'review'})}>Review work</Link><Link className="button secondary" href={learningUrl(m.id,{view:'library'})}>Activity library</Link></>:<Link className="button" href={learningUrl(m.id)}>View child assignments and feedback</Link>}</div></section>}
       {teacher && (
         <>
@@ -279,7 +280,7 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
         </>
       )}
 
-      {!teacher && !parent && (
+      {!teacher && !parent && !['platform_admin','district_admin','school_admin'].includes(m.role) && (
         <p className="notice">This role is recognized, but a specialized v0.2 dashboard has not been enabled yet.</p>
       )}
 

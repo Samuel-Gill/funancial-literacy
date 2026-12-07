@@ -9,4 +9,4 @@ export async function proxy(request:NextRequest){
   response.headers.set('Cache-Control','private, no-store');
   return response;
 }
-export const config={matcher:['/login','/workspace/:path*','/student/:path*','/adult/:path*','/settings/:path*']};
+export const config={matcher:['/login','/workspace/:path*','/student/:path*','/adult/:path*','/settings/:path*','/learning/:path*','/admin/:path*']};
