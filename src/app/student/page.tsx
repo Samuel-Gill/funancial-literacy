@@ -58,7 +58,7 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
             {progress && <Link className="button" href={`/student/practice?membership=${m.id}`}>
               Start exploring →
             </Link>}
-            <Link className="secondary" href={`/settings?membership=${m.id}`}>
+            <Link className="button secondary" href={`/settings?membership=${m.id}`}>
               Change theme
             </Link>
           </div>

@@ -34,7 +34,7 @@ export default async function Workspace() {
           Funancial Literacy
         </div>
         <div className="actions">
-          <Link className="secondary" href="/">
+          <Link className="button secondary" href="/">
             Home
           </Link>
           <form action={signOut}>

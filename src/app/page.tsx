@@ -10,7 +10,7 @@ export default function Home() {
           <span>Funancial Literacy</span>
         </div>
         <div className="actions">
-          <Link className="secondary" href="/workspace">
+          <Link className="button secondary" href="/workspace">
             Open workspace
           </Link>
           <Link className="button" href="/login">
@@ -31,7 +31,7 @@ export default function Home() {
             <Link className="button" href="/workspace">
               Enter Funancial Literacy
             </Link>
-            <Link className="secondary" href="/login">
+            <Link className="button secondary" href="/login">
               Sign in to your account
             </Link>
           </div>

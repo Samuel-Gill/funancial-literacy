@@ -1,0 +1,627 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index ce31dcb..7d75c6b 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,2 +1,8 @@
+ # Funancial Literacy — persistent development rules
+ Read `docs/master-prompt.md` (48 sections), `docs/product-requirements.docx`, and `docs/grade1-workbook-reference.pdf` before modifying related features. Start with `docs/ARCHITECTURE.md` and `docs/TRACEABILITY.md`. Work in scoped, testable increments. Keep real student data out of development. Do not bypass RLS, expose service credentials, enable public student signup, trust client scores, grant unearned rewards, expose restricted assessment keys, or represent planned functionality as working. Do not rewrite published content or historical evidence. Keep student/adult interfaces distinct and theme/accessibility choices independent of permissions or learning outcomes. Treat workbook standard codes as supplied, pending educator verification; never infer official alignment. All monetary simulation arithmetic uses integers (minor units for USD). Change is nonmonetary, nontransferable and cosmetic-only. Preserve raw evidence; final mastery and Change are server-authoritative. Never persist private data offline until device isolation and revocation policy are reviewed. Keep test commands/results and unresolved risks honest. Use synthetic seed only on localhost. No production deployment, destructive cloud migrations or live accounts without explicit authorization. Future patches must preserve existing migrations and use additive migrations. Follow the master prompt's phase gates and definition of done.
++
++## Responsive UI regression rules
++- Support 320 CSS px and up, touch input, keyboard access, browser zoom, larger text, high contrast and dark mode. Do not disable zoom or hide page overflow as a layout fix.
++- Use shared theme tokens, flexible grids and min-width:0 where flex/grid items must shrink. Preserve complete labels and 44px or larger primary touch targets.
++- Every data table must use the responsive-table/table-scroll pattern, with scoped headers, labeled cells and accessible table semantics. At narrow container widths show stacked records, including complete action controls. Keep destructive confirmations and their authorization intact.
++- Run `npm test` and the typecheck/build for each UI change. For new or changed screens, test real authenticated workflows on mobile Safari and Android Chrome plus desktop; the optional synthetic Chromium layout script is supplemental, not a substitute for those tests.
+diff --git a/docs/RELEASE_NOTES_v0.4.1.md b/docs/RELEASE_NOTES_v0.4.1.md
+new file mode 100644
+index 0000000..19fc75f
+--- /dev/null
++++ b/docs/RELEASE_NOTES_v0.4.1.md
+@@ -0,0 +1,24 @@
++# v0.4.1 — Responsive layout hotfix
++
++## Scope
++This patch is based on the original v0.1 archive plus the v0.1.1, v0.2, v0.2.1, v0.3 and v0.4 patches. It changes presentation only (plus the health endpoint version and public offline cache version). No database migrations, account changes, privileges, authentication changes, or new npm packages are required. Existing server actions, confirmation requirements, data queries, preferences and branding are preserved.
++
++## Source audit
++- Administration: organization table, roster, CSV preview, guardian links, provisioning forms, MFA and long IDs.
++- Teacher and parent dashboards: roster, skill activity table, linked-child progress.
++- Learning workspace: student search, response history, review evidence, assignment list and create/submit/review forms.
++- Student dashboard, practice and task forms: flexible cards, full-width touch controls, ten-frame sizing.
++- Shared shell, login, workspace chooser, landing, error and appearance screens: compact mobile disclosure, nonsticky header at narrow widths, fluid spacing, flexible inputs, readable labels, dark/contrast theme surfaces.
++- Public offline fallback: responsive spacing and touch target. No authenticated caching enabled.
++
++## Layout choices
++All 10 tables use the same responsive pattern: accessible column headers and cell labels, cards when the containing table region is 48rem wide or narrower, single-column labels below 25rem, desktop tables otherwise. Older browsers lacking container queries retain an independently scrollable table. Long identifiers wrap without shrinking nearby controls. Confirmation fields still must be checked. On narrow viewports the shared workspace menu can be opened and closed, and closes on link selection or Escape; desktop links remain visible. Admin/learning side navigation is a responsive grid on smaller screens.
++
++## Apply
++From a clean v0.4 working tree, run `git apply --check /path/to/Funancial_Literacy_v0.4.1_Mobile_Responsive.patch`, then `git apply /path/to/Funancial_Literacy_v0.4.1_Mobile_Responsive.patch`. Run `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build`. Stage the changed source, tests, scripts, public assets, AGENTS.md and docs; commit and push. Vercel redeploys. No Supabase commands required. Health reports 0.4.1. If necessary, revert the commit and redeploy; no database rollback needed.
++
++## Verification
++The source-only test suite covers matching headers and cell labels in all 10 tables, responsive CSS, shared menu wiring and required confirmations. The optional `scripts/test-responsive-layout.py` requires Python Playwright and a Chromium browser. It builds synthetic HTML fixtures from the source table header names and applies the actual stylesheet; it checks no page-level overflow, mobile card layouts, control sizing, ten-frame layout and disclosure CSS at 320, 375, 390, 430, 768, 1024 and 1440 CSS px with professional, dark/larger-text and high-contrast/larger-text settings. Use `python -m pip install playwright` and `python -m playwright install chromium` in an isolated development environment, then `python scripts/test-responsive-layout.py`. Set `CHROMIUM_PATH` for an existing executable. The fixture menu uses a test-only toggle rather than the real React component; no authentication or Supabase data is accessed. It is not a live integration test.
++
++## Post-deployment acceptance
++Test with synthetic accounts on iPhone Safari (including installed PWA if used), Android Chrome, tablet and desktop. Verify both portrait/landscape, larger text, dark/high contrast, zoom and keyboard navigation. Confirm admin school/class cards and UUIDs, roster deactivation/reactivation, guardian revocation, CSV preview/apply, MFA, teacher search/create/review, student My Tasks and practice, parent progress, appearance and sign-out. Ensure no page-wide horizontal scrolling, clipped controls, or obscured section destinations. Verify that destructive actions still require confirmation. If using an older browser with scrollable tables, verify the table region can be scrolled without moving the whole page. Native iOS date/select and VoiceOver behavior require real-device testing. Full Next.js typecheck/build, Safari and authenticated browser workflows were not run in the patch-authoring environment.
+diff --git a/public/offline.html b/public/offline.html
+index eda29c9..07aafa5 100644
+--- a/public/offline.html
++++ b/public/offline.html
+@@ -1 +1,23 @@
+-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Offline | Funancial Literacy</title><style>body{font:1.1rem system-ui;background:#eefbff;color:#123348;margin:0;padding:2rem}main{max-width:34rem;margin:10vh auto;background:white;padding:2rem;border-radius:24px}a{color:#075985}</style><main><h1>You're offline.</h1><p>Reconnect to open your workspace. Offline learning packs and saved responses are not enabled in this foundation release.</p><a href="/">Try again</a></main></html>
++<!doctype html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <title>Offline | Funancial Literacy</title>
++  <style>
++    *{box-sizing:border-box}
++    body{font:1.1rem/1.55 system-ui,sans-serif;background:#eefbff;color:#123348;margin:0;padding:clamp(12px,4vw,32px);overflow-wrap:break-word}
++    main{max-width:34rem;margin:clamp(16px,8vh,80px) auto;background:white;padding:clamp(16px,4vw,32px);border-radius:24px}
++    h1{font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.15;margin-top:0}
++    a{display:inline-flex;min-height:44px;align-items:center;padding:8px 16px;border:2px solid #075985;border-radius:10px;color:#075985;font-weight:700}
++    a:focus-visible{outline:3px solid #075985;outline-offset:4px}
++  </style>
++</head>
++<body>
++  <main>
++    <h1>You're offline.</h1>
++    <p>Reconnect to open your workspace. Offline learning packs and saved responses are not enabled in this foundation release.</p>
++    <a href="/">Try again</a>
++  </main>
++</body>
++</html>
+diff --git a/public/sw.js b/public/sw.js
+index 53667a0..d4df97e 100644
+--- a/public/sw.js
++++ b/public/sw.js
+@@ -1,5 +1,5 @@
+ /* Phase 1: public offline fallback only. No authenticated caching or fake sync. */
+-const CACHE='funancial-public-v1';
++const CACHE='funancial-public-v2';
+ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.add('/offline.html'))));
+ self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('funancial-public-')&&k!==CACHE).map(k=>caches.delete(k))))));
+ self.addEventListener('fetch',event=>{if(event.request.method==='GET'&&event.request.mode==='navigate'&&new URL(event.request.url).origin===self.location.origin){event.respondWith(fetch(event.request).catch(()=>caches.open(CACHE).then(cache=>cache.match('/offline.html')).then(r=>r||new Response('Offline. Reconnect to continue.',{status:503}))));}});
+diff --git a/scripts/test-responsive-layout.py b/scripts/test-responsive-layout.py
+new file mode 100644
+index 0000000..d9dc79b
+--- /dev/null
++++ b/scripts/test-responsive-layout.py
+@@ -0,0 +1,38 @@
++from pathlib import Path
++from html import escape
++import re
++import os
++from playwright.sync_api import sync_playwright
++# Optional synthetic browser layout check; never connects to Supabase or the app.
++root=Path(__file__).resolve().parents[1]
++css=(root/'src/app/globals.css').read_text()
++nav='''<header class="topbar workspace-topbar"><a class="brand" href="#"><img class="brand-mark" alt="" width="54" height="54"><span class="brand-copy"><strong>Funancial Literacy</strong><small>Make it Make Cents!</small></span></a><div class="workspace-menu" data-open="false"><button class="secondary menu-toggle" type="button" aria-expanded="false" onclick="const open=this.getAttribute('aria-expanded')==='false';this.setAttribute('aria-expanded',open);this.parentNode.dataset.open=open">☰ Menu</button><nav class="workspace-links" aria-label="Workspace"><a href="#">Dashboard</a><a href="#">Appearance</a><a href="#">Switch workspace</a><form><button class="secondary">Sign out</button></form></nav></div></header>'''
++side='''<aside class="instruction-nav"><p class="eyebrow">Administration</p><a href="#">Overview</a><a href="#">Schools &amp; classrooms</a><a href="#">User provisioning</a><a href="#">Manage roster</a><a href="#">Guardian access</a></aside>'''
++values={'Name':'Demo Elementary School','Type':'school','Organization UUID (for CSV)':'<code>12345678-1234-4321-abcd-123456789012</code>','Role / organization':'student · Grade 1 - Class A','Grade / term':'1 · 2026–2027 Demo','Status':'Active','Action':'<form class="assignment-form"><fieldset><label class="check"><input type="checkbox" required>Confirm deactivation</label><button>Deactivate</button></fieldset></form>','Guardian':'Demo Parent','Student':'Money Explorer 1','Role':'student','Organization':'Long classroom organization name','Auth UUID':'<code>12345678-1234-4321-abcd-123456789012</code>','Learner':'Money Explorer 1','Grade':'1','Activities tried':'17','Correct at least once':'12','Recommended next step':'Review practice responses; choose a follow-up activity','Skill':'Money-purpose','Learners attempted':'12','Total attempts':'42','Correct attempts':'33','Learning goal':'Save for a classroom celebration','Activity':'Penny Parade','Answer':'Count five pennies','Result':'Correct','Date (UTC)':'2026-12-07','Student answer':'Group B: 7 pennies'}
++parts=[]
++for f in (root/'src').rglob('*.tsx'):
++ for m in re.finditer(r'<div className="table-scroll" role="region" aria-label="([^"]+)" tabIndex=\{0\}>\s*<table.*?</table>',f.read_text(),re.S):
++  title=m.group(1); heads=re.findall(r'<th scope="col" role="columnheader">([^<]+)</th>',m.group())
++  th=''.join(f'<th scope="col" role="columnheader">{escape(h)}</th>' for h in heads)
++  cells=''.join(f'<td role="cell"><span class="cell-label" aria-hidden="true">{escape(h)}</span><div class="cell-value">{values.get(h,escape(h))}</div></td>' for h in heads)
++  parts.append(f'<section class="panel"><h2>{escape(title)}</h2><div class="table-scroll" role="region" aria-label="{escape(title)}" tabindex="0"><table class="responsive-table" role="table"><thead role="rowgroup"><tr role="row">{th}</tr></thead><tbody role="rowgroup"><tr role="row">{cells}</tr></tbody></table></div></section>')
++assert len(parts)==10,len(parts)
++forms='''<section class="panel"><h2>Roster and assignment forms</h2><form class="assignment-form"><fieldset><legend>Assignment details</legend><label>Choose classroom<select><option>A very long classroom or school organization name for testing mobile width</option></select></label><label>Due date<input type="date"></label><label>CSV<textarea rows="4">user_id,organization_id,role,display_name,grade,term</textarea></label><label class="check"><input type="checkbox" required>I verified each identity and am authorized to grant access.</label><button>Apply roster atomically</button></fieldset></form></section>'''
++student='''<section class="panel practice"><h1>Ten-Penny Treasure</h1><p class="question">How many pennies are in this ten-frame?</p><div class="coins ten-frame">'''+ '<span>1¢</span>'*10+'''</div><form><fieldset><legend>Pick your answer</legend><label class="answer"><input type="radio" name="a">Ten pennies are worth ten cents.</label></fieldset><button>Check my answer</button></form></section><form class="settings-form panel"><fieldset><legend>Color theme</legend><div class="theme-grid"><label class="theme-choice"><input type="radio" name="theme"><span class="swatch">Aa</span>Ocean Adventure</label></div></fieldset><div class="actions"><button>Save preferences</button><button type="button" class="secondary">Reset preview</button></div></form>'''
++with sync_playwright() as p:
++ b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None); page=b.new_page(); n=0
++ for w in [320,375,390,430,768,1024,1440]:
++  for theme,large in [('professional','false'),('dark','true'),('contrast','true')]:
++   page.set_viewport_size({'width':w,'height':900}); page.set_content(f'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body><main class="adult" data-theme="{theme}" data-large="{large}">{nav}<section class="content"><div class="instruction-layout">{side}<div class="instruction-main">'+''.join(parts)+forms+student+'</div></div></section></main></body></html>')
++   page.wait_for_timeout(40)
++   result=page.evaluate('''() => ({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,tables:[...document.querySelectorAll('.responsive-table')].map(t=>({display:getComputedStyle(t).display,container:t.parentElement.clientWidth,scroll:t.parentElement.scrollWidth})),buttons:[...document.querySelectorAll('.responsive-table button')].map(b=>({width:b.clientWidth,height:b.clientHeight,scroll:b.scrollWidth})),ten:document.querySelector('.ten-frame').scrollWidth,tenWidth:document.querySelector('.ten-frame').clientWidth,menu:getComputedStyle(document.querySelector('.menu-toggle')).display})''')
++   assert result['scroll']<=w+1,(w,theme,result)
++   if w<=768:
++    assert all(t['display']=='block' and t['scroll']<=t['container']+1 for t in result['tables']),(w,theme,result['tables'])
++   if w<=430:
++    assert all(x['width']>=130 and x['height']>=42 and x['scroll']<=x['width']+1 for x in result['buttons']),(w,theme,result['buttons'])
++   assert result['ten']<=result['tenWidth']+1,(w,theme,result)
++   if w<=900:
++    assert result['menu'] in ('flex','inline-flex'); assert not page.locator('.workspace-links').is_visible();page.locator('.menu-toggle').click();assert page.locator('.workspace-links').is_visible();page.locator('.menu-toggle').click();assert not page.locator('.workspace-links').is_visible()
++   n+=1
++ print(f'{n} Chromium layout combinations passed; 10 table fixtures + forms, ten-frame, themes, and menu CSS.'); b.close()
+diff --git a/src/app/admin/page.tsx b/src/app/admin/page.tsx
+index bc9764d..e5bffe4 100644
+--- a/src/app/admin/page.tsx
++++ b/src/app/admin/page.tsx
+@@ -22,9 +22,9 @@ export default async function Admin({searchParams}:{searchParams:Promise<{member
+  const name=(id:string)=>data.members.find(x=>x.id===id)?.display_name??'Account on another roster page';
+  return <Shell kind="adult" p={p} membership={m.id}><div className="instruction-layout"><aside className="instruction-nav" aria-label="Administration navigation"><p className="eyebrow">Administration</p><Link href={`/adult?membership=${m.id}`}>Overview</Link>{platform?<a href="#tenant">New district</a>:<><a href="#organizations">Schools & classrooms</a><a href="#roster">User provisioning</a><a href="#members">Manage roster</a><a href="#guardians">Guardian access</a></>}</aside><div className="instruction-main"><p className="eyebrow">{m.role.replaceAll('_',' ')} · MFA verified</p><h1>Administration</h1><p className="lead">{m.tenants?.name}</p>{q.notice==='saved'&&<p role="status" className="notice">Change saved. Updated records are shown below.</p>}
+  {platform?<section id="tenant" className="panel"><h2>Provision a new district</h2><p>Create an independent tenant and its first district administrator using a verified, previously unassigned Supabase Auth account. This does not grant you access to its student records.</p><AdminForm membership={m.id} operation="tenant" label="Create district" confirmation="I verified the account identity and authorization to administer this district."><input type="hidden" name="id" value={randomUUID()}/><label>District name<input name="name" required maxLength={150}/></label><label>District administrator Auth UUID<input name="user_id" required maxLength={36}/></label><label>Administrator display name<input name="display_name" required maxLength={120}/></label></AdminForm></section>:<>
+- <section id="organizations" className="panel"><h2>Schools and classrooms</h2><p>{data.org_total} organizations within your authorized scope. Up to 500 are displayed.</p><div className="table-scroll"><table><thead><tr><th>Name</th><th>Type</th><th>Organization UUID (for CSV)</th></tr></thead><tbody>{data.organizations.map(o=><tr key={o.id}><td>{o.name}</td><td>{o.kind}</td><td><code>{o.id}</code></td></tr>)}</tbody></table></div><div className="tiles two-up">{district&&<div><h3>Add school</h3><AdminForm membership={m.id} operation="organization" label="Create school"><input type="hidden" name="kind" value="school"/><input type="hidden" name="id" value={randomUUID()}/><label>District<select name="parent" required>{data.organizations.filter(o=>o.kind==='district').map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select></label><label>School name<input name="name" required maxLength={150}/></label></AdminForm></div>}<div><h3>Add classroom</h3><AdminForm membership={m.id} operation="organization" label="Create classroom"><input type="hidden" name="kind" value="class"/><input type="hidden" name="id" value={randomUUID()}/><label>School<select name="parent" required><option value="">Choose school</option>{data.organizations.filter(o=>o.kind==='school').map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select></label><label>Classroom name<input name="name" required maxLength={150}/></label></AdminForm></div></div></section>
++ <section id="organizations" className="panel"><h2>Schools and classrooms</h2><p>{data.org_total} organizations within your authorized scope. Up to 500 are displayed.</p><div className="table-scroll" role="region" aria-label="Schools and classrooms" tabIndex={0}><table className="responsive-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Type</th><th scope="col" role="columnheader">Organization UUID (for CSV)</th></tr></thead><tbody role="rowgroup">{data.organizations.map(o=><tr role="row" key={o.id}><td role="cell"><span className="cell-label" aria-hidden="true">Name</span><div className="cell-value">{o.name}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Type</span><div className="cell-value">{o.kind}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Organization UUID (for CSV)</span><div className="cell-value"><code>{o.id}</code></div></td></tr>)}</tbody></table></div><div className="tiles two-up">{district&&<div><h3>Add school</h3><AdminForm membership={m.id} operation="organization" label="Create school"><input type="hidden" name="kind" value="school"/><input type="hidden" name="id" value={randomUUID()}/><label>District<select name="parent" required>{data.organizations.filter(o=>o.kind==='district').map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select></label><label>School name<input name="name" required maxLength={150}/></label></AdminForm></div>}<div><h3>Add classroom</h3><AdminForm membership={m.id} operation="organization" label="Create classroom"><input type="hidden" name="kind" value="class"/><input type="hidden" name="id" value={randomUUID()}/><label>School<select name="parent" required><option value="">Choose school</option>{data.organizations.filter(o=>o.kind==='school').map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select></label><label>Classroom name<input name="name" required maxLength={150}/></label></AdminForm></div></div></section>
+  <section id="roster" className="panel"><h2>Provision user access</h2><p>First create and verify a synthetic account in Supabase Authentication. Copy its Auth user UUID. This tool grants membership to an existing identity; it never creates passwords or invites accounts.</p><RosterForm membership={m.id} id={randomUUID()} orgs={data.organizations} district={district}/></section>
+- <section id="members" className="panel"><h2>Manage roster</h2><p>{data.total} manageable memberships. Showing {data.members.length} on this page. Deactivation revokes linked guardian access; reactivation does not restore guardian links.</p><div className="table-scroll"><table><thead><tr><th>Name</th><th>Role / organization</th><th>Grade / term</th><th>Status</th><th>Action</th></tr></thead><tbody>{data.members.map(x=><tr key={x.id}><td>{x.display_name}</td><td>{x.role.replaceAll('_',' ')} · {x.organization_name}</td><td>{x.grade??'—'} {x.term}</td><td>{x.active?'Active':'Inactive'}</td><td><AdminForm membership={m.id} operation="active" label={x.active?'Deactivate':'Reactivate'} confirmation="Confirm"><input type="hidden" name="target" value={x.id}/><input type="hidden" name="active" value={String(!x.active)}/></AdminForm></td></tr>)}</tbody></table></div>{!data.members.length&&<p>No manageable memberships on this page.</p>}<div className="actions">{offset>0&&<Link href={adminUrl(m.id,Math.max(0,offset-100))}>Previous page</Link>}{offset+100<data.total&&<Link href={adminUrl(m.id,offset+100)}>Next page</Link>}</div></section>
+- <section id="guardians" className="panel"><h2>Guardian access</h2><p>Authorize only verified guardians with a valid school-approved relationship. Both accounts must be active in the same school. Use the roster page or explicit membership UUIDs from verified records for larger rosters.</p><div className="table-scroll"><table><thead><tr><th>Guardian</th><th>Student</th><th>Status</th><th>Action</th></tr></thead><tbody>{data.links.map(g=><tr key={`${g.guardian_membership_id}:${g.student_membership_id}`}><td>{name(g.guardian_membership_id)}</td><td>{name(g.student_membership_id)}</td><td>{g.authorized?'Authorized':'Revoked'}</td><td>{g.authorized&&<AdminForm membership={m.id} operation="guardian" label="Revoke" confirmation="Confirm"><input type="hidden" name="guardian" value={g.guardian_membership_id}/><input type="hidden" name="student" value={g.student_membership_id}/><input type="hidden" name="authorized" value="false"/></AdminForm>}</td></tr>)}</tbody></table></div><AdminForm membership={m.id} operation="guardian" label="Authorize guardian" confirmation="I verified this guardian relationship and have school authorization to share the learner’s records."><input type="hidden" name="authorized" value="true"/><label>Guardian membership UUID<input name="guardian" list="guardian-options" required maxLength={36}/></label><datalist id="guardian-options">{parents.filter(x=>x.active).map(x=><option key={x.id} value={x.id}>{x.display_name}</option>)}</datalist><label>Student membership UUID<input name="student" list="student-options" required maxLength={36}/></label><datalist id="student-options">{students.filter(x=>x.active).map(x=><option key={x.id} value={x.id}>{x.display_name}</option>)}</datalist></AdminForm></section>
++ <section id="members" className="panel"><h2>Manage roster</h2><p>{data.total} manageable memberships. Showing {data.members.length} on this page. Deactivation revokes linked guardian access; reactivation does not restore guardian links.</p><div className="table-scroll" role="region" aria-label="Manage roster" tabIndex={0}><table className="responsive-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Role / organization</th><th scope="col" role="columnheader">Grade / term</th><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader">Action</th></tr></thead><tbody role="rowgroup">{data.members.map(x=><tr role="row" key={x.id}><td role="cell"><span className="cell-label" aria-hidden="true">Name</span><div className="cell-value">{x.display_name}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Role / organization</span><div className="cell-value">{x.role.replaceAll('_',' ')} · {x.organization_name}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Grade / term</span><div className="cell-value">{x.grade??'—'} {x.term}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Status</span><div className="cell-value">{x.active?'Active':'Inactive'}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Action</span><div className="cell-value"><AdminForm membership={m.id} operation="active" label={x.active?'Deactivate':'Reactivate'} confirmation={x.active?'Confirm deactivation':'Confirm reactivation'}><input type="hidden" name="target" value={x.id}/><input type="hidden" name="active" value={String(!x.active)}/></AdminForm></div></td></tr>)}</tbody></table></div>{!data.members.length&&<p>No manageable memberships on this page.</p>}<div className="actions">{offset>0&&<Link href={adminUrl(m.id,Math.max(0,offset-100))}>Previous page</Link>}{offset+100<data.total&&<Link href={adminUrl(m.id,offset+100)}>Next page</Link>}</div></section>
++ <section id="guardians" className="panel"><h2>Guardian access</h2><p>Authorize only verified guardians with a valid school-approved relationship. Both accounts must be active in the same school. Use the roster page or explicit membership UUIDs from verified records for larger rosters.</p><div className="table-scroll" role="region" aria-label="Guardian access" tabIndex={0}><table className="responsive-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Guardian</th><th scope="col" role="columnheader">Student</th><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader">Action</th></tr></thead><tbody role="rowgroup">{data.links.map(g=><tr role="row" key={`${g.guardian_membership_id}:${g.student_membership_id}`}><td role="cell"><span className="cell-label" aria-hidden="true">Guardian</span><div className="cell-value">{name(g.guardian_membership_id)}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Student</span><div className="cell-value">{name(g.student_membership_id)}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Status</span><div className="cell-value">{g.authorized?'Authorized':'Revoked'}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Action</span><div className="cell-value">{g.authorized&&<AdminForm membership={m.id} operation="guardian" label="Revoke" confirmation="Confirm revocation"><input type="hidden" name="guardian" value={g.guardian_membership_id}/><input type="hidden" name="student" value={g.student_membership_id}/><input type="hidden" name="authorized" value="false"/></AdminForm>}</div></td></tr>)}</tbody></table></div><AdminForm membership={m.id} operation="guardian" label="Authorize guardian" confirmation="I verified this guardian relationship and have school authorization to share the learner’s records."><input type="hidden" name="authorized" value="true"/><label>Guardian membership UUID<input name="guardian" list="guardian-options" required maxLength={36}/></label><datalist id="guardian-options">{parents.filter(x=>x.active).map(x=><option key={x.id} value={x.id}>{x.display_name}</option>)}</datalist><label>Student membership UUID<input name="student" list="student-options" required maxLength={36}/></label><datalist id="student-options">{students.filter(x=>x.active).map(x=><option key={x.id} value={x.id}>{x.display_name}</option>)}</datalist></AdminForm></section>
+  </>}<p className="notice">Synthetic staging only. Invitations, password resets, transfers, global tenant administration, licensing and school-year rollover are not included in this release.</p><Link href={url}>Back to administration</Link></div></div></Shell>;
+ }
+diff --git a/src/app/adult/page.tsx b/src/app/adult/page.tsx
+index 0a0e6f2..9576621 100644
+--- a/src/app/adult/page.tsx
++++ b/src/app/adult/page.tsx
+@@ -110,29 +110,29 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
+               </div>
+             </div>
+             {roster.length ? (
+-              <div className="table-scroll">
+-                <table>
+-                  <thead>
+-                    <tr>
+-                      <th>Learner</th>
+-                      <th>Grade</th>
+-                      <th>Activities tried</th>
+-                      <th>Correct at least once</th>
+-                      <th>Recommended next step</th>
++              <div className="table-scroll" role="region" aria-label="Class roster" tabIndex={0}>
++                <table className="responsive-table" role="table">
++                  <thead role="rowgroup">
++                    <tr role="row">
++                      <th scope="col" role="columnheader">Learner</th>
++                      <th scope="col" role="columnheader">Grade</th>
++                      <th scope="col" role="columnheader">Activities tried</th>
++                      <th scope="col" role="columnheader">Correct at least once</th>
++                      <th scope="col" role="columnheader">Recommended next step</th>
+                     </tr>
+                   </thead>
+-                  <tbody>
++                  <tbody role="rowgroup">
+                     {roster.map((row) => (
+-                      <tr key={row.student_membership_id}>
+-                        <td>
++                      <tr role="row" key={row.student_membership_id}>
++                        <td role="cell"><span className="cell-label" aria-hidden="true">Learner</span><div className="cell-value">
+                           <strong><Link href={learningUrl(m.id,{view:'students',student:row.student_membership_id})}>{row.learner_name}</Link></strong>
+-                        </td>
+-                        <td>{row.grade}</td>
+-                        <td>{row.activities}</td>
+-                        <td>{row.correct_activities}</td>
+-                        <td>
++                        </div></td>
++                        <td role="cell"><span className="cell-label" aria-hidden="true">Grade</span><div className="cell-value">{row.grade}</div></td>
++                        <td role="cell"><span className="cell-label" aria-hidden="true">Activities tried</span><div className="cell-value">{row.activities}</div></td>
++                        <td role="cell"><span className="cell-label" aria-hidden="true">Correct at least once</span><div className="cell-value">{row.correct_activities}</div></td>
++                        <td role="cell"><span className="cell-label" aria-hidden="true">Recommended next step</span><div className="cell-value">
+                           <span className={recommendationClass(row)}>{row.recommended_next_step}</span>
+-                        </td>
++                        </div></td>
+                       </tr>
+                     ))}
+                   </tbody>
+@@ -147,23 +147,23 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
+             <section className="panel">
+               <h2>Skill activity summary</h2>
+               {skillSummary.length ? (
+-                <div className="table-scroll">
+-                  <table>
+-                    <thead>
+-                      <tr>
+-                        <th>Skill</th>
+-                        <th>Learners attempted</th>
+-                        <th>Total attempts</th>
+-                        <th>Correct attempts</th>
++                <div className="table-scroll" role="region" aria-label="Skill activity summary" tabIndex={0}>
++                  <table className="responsive-table" role="table">
++                    <thead role="rowgroup">
++                      <tr role="row">
++                        <th scope="col" role="columnheader">Skill</th>
++                        <th scope="col" role="columnheader">Learners attempted</th>
++                        <th scope="col" role="columnheader">Total attempts</th>
++                        <th scope="col" role="columnheader">Correct attempts</th>
+                       </tr>
+                     </thead>
+-                    <tbody>
++                    <tbody role="rowgroup">
+                       {skillSummary.map((row) => (
+-                        <tr key={row.skill}>
+-                          <td>{row.skill}</td>
+-                          <td>{row.learners_attempted}</td>
+-                          <td>{row.total_attempts}</td>
+-                          <td>{row.correct_attempts}</td>
++                        <tr role="row" key={row.skill}>
++                          <td role="cell"><span className="cell-label" aria-hidden="true">Skill</span><div className="cell-value">{row.skill}</div></td>
++                          <td role="cell"><span className="cell-label" aria-hidden="true">Learners attempted</span><div className="cell-value">{row.learners_attempted}</div></td>
++                          <td role="cell"><span className="cell-label" aria-hidden="true">Total attempts</span><div className="cell-value">{row.total_attempts}</div></td>
++                          <td role="cell"><span className="cell-label" aria-hidden="true">Correct attempts</span><div className="cell-value">{row.correct_attempts}</div></td>
+                         </tr>
+                       ))}
+                     </tbody>
+@@ -224,27 +224,27 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
+           <section className="panel">
+             <h2>Your children’s learning progress</h2>
+             {familyRoster.length ? (
+-              <div className="table-scroll">
+-                <table>
+-                  <thead>
+-                    <tr>
+-                      <th>Learner</th>
+-                      <th>Grade</th>
+-                      <th>Activities tried</th>
+-                      <th>Correct at least once</th>
+-                      <th>Learning goal</th>
++              <div className="table-scroll" role="region" aria-label="Child learning progress" tabIndex={0}>
++                <table className="responsive-table" role="table">
++                  <thead role="rowgroup">
++                    <tr role="row">
++                      <th scope="col" role="columnheader">Learner</th>
++                      <th scope="col" role="columnheader">Grade</th>
++                      <th scope="col" role="columnheader">Activities tried</th>
++                      <th scope="col" role="columnheader">Correct at least once</th>
++                      <th scope="col" role="columnheader">Learning goal</th>
+                     </tr>
+                   </thead>
+-                  <tbody>
++                  <tbody role="rowgroup">
+                     {familyRoster.map((row) => (
+-                      <tr key={row.student_membership_id}>
+-                        <td>
++                      <tr role="row" key={row.student_membership_id}>
++                        <td role="cell"><span className="cell-label" aria-hidden="true">Learner</span><div className="cell-value">
+                           <strong>{row.learner_name}</strong>
+-                        </td>
+-                        <td>{row.grade}</td>
+-                        <td>{row.activities}</td>
+-                        <td>{row.correct_activities}</td>
+-                        <td>{row.learning_goal ?? 'Keep practicing one small step at a time.'}</td>
++                        </div></td>
++                        <td role="cell"><span className="cell-label" aria-hidden="true">Grade</span><div className="cell-value">{row.grade}</div></td>
++                        <td role="cell"><span className="cell-label" aria-hidden="true">Activities tried</span><div className="cell-value">{row.activities}</div></td>
++                        <td role="cell"><span className="cell-label" aria-hidden="true">Correct at least once</span><div className="cell-value">{row.correct_activities}</div></td>
++                        <td role="cell"><span className="cell-label" aria-hidden="true">Learning goal</span><div className="cell-value">{row.learning_goal ?? 'Keep practicing one small step at a time.'}</div></td>
+                       </tr>
+                     ))}
+                   </tbody>
+diff --git a/src/app/api/v1/health/route.ts b/src/app/api/v1/health/route.ts
+index 82f9be0..bb8ebbd 100644
+--- a/src/app/api/v1/health/route.ts
++++ b/src/app/api/v1/health/route.ts
+@@ -1 +1 @@
+-export function GET(){return Response.json({status:'ok',component:'web',version:'0.4.0'},{headers:{'Cache-Control':'no-store'}});}
++export function GET(){return Response.json({status:'ok',component:'web',version:'0.4.1'},{headers:{'Cache-Control':'no-store'}});}
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 8425b44..be1626e 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -96,3 +96,136 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;bor
+ .instruction-layout{display:grid;grid-template-columns:minmax(165px,215px) minmax(0,1fr);gap:24px;align-items:start}.instruction-main{min-width:0}.instruction-nav{display:grid;gap:8px;padding:18px;background:var(--surface);border:1px solid var(--soft);border-radius:18px;position:sticky;top:110px}.instruction-nav a{padding:10px 12px;border-radius:9px;font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}.instruction-nav a:hover{background:var(--soft)}.instruction-nav .eyebrow{margin-bottom:0}.assignment-workspace .instruction-nav{display:flex;flex-wrap:wrap;align-items:center;position:static;margin-bottom:20px}.assignment-list{display:grid;gap:12px;margin:20px 0}.assignment-list .list-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface)}.assignment-list h3,.assignment-list p{margin-bottom:6px}.assignment-status{display:inline-block;background:var(--soft);color:var(--ink);border-radius:30px;padding:6px 12px;font-weight:700}.assignment-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px}.assignment-option{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--soft);border-radius:12px;margin:0;min-height:58px}.assignment-option small{display:block;color:var(--muted);font-weight:400}.assignment-form textarea{display:block;width:100%;resize:vertical;border:1px solid var(--muted);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;padding:12px}.assignment-instructions{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:16px}.assignment-form fieldset.panel{margin:20px 0}.assignment-form legend{padding:4px 8px}.button.secondary{border:2px solid var(--accent);color:var(--ink);background:var(--surface)}@media(max-width:800px){.instruction-layout{grid-template-columns:1fr}.instruction-nav{position:static;display:flex;flex-wrap:wrap;align-items:center}.instruction-nav a{padding:8px}}
+ 
+ .admin-code{display:block;overflow-wrap:anywhere;user-select:all;font-size:1rem}.instruction-main section[id]{scroll-margin-top:120px}.instruction-main td form fieldset{padding:8px;margin:0}.instruction-main td form button{font-size:.9rem}.instruction-main textarea{max-width:100%}
++
++/* v0.4.1 responsive foundation. Preserve theme tokens and native controls. */
++:root{--header-offset:120px}
++.content,.panel,.login-panel,.hero>*,.student-welcome>*,.section-banner>*,
++.tiles>*,.map>*,.theme-grid>*,.stack-list>*,.assignment-list>*,.assignment-options>*,
++.instruction-layout>*,.instruction-nav,.assignment-list .list-card>*,.panel-header>*,
++.assignment-form,fieldset,legend,.table-scroll,.cell-value,.brand-copy,.workspace-menu{
++  min-inline-size:0;max-inline-size:100%;
++}
++main,section,article,form{overflow-wrap:break-word}
++.content .panel+.panel{margin-block-start:16px}
++button,.button{max-inline-size:100%;white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;min-inline-size:0;line-height:1.35}
++.secondary.button{border-color:var(--accent)}
++.brand-mark{flex-shrink:0}
++.brand{min-inline-size:0;max-inline-size:100%;overflow-wrap:normal}
++.workspace-menu{display:flex;align-items:center}
++.menu-toggle{display:none}
++.workspace-links form{margin:0}
++.topbar .actions,.workspace-links{max-inline-size:100%}
++.topbar .actions a,.instruction-nav a{min-height:44px}
++.instruction-nav a{overflow-wrap:normal;word-break:normal}
++.instruction-main section[id]{scroll-margin-top:var(--header-offset)}
++.panel-header,.progress-row{flex-wrap:wrap}
++.progress-card,.list-card{background:var(--surface)}
++fieldset{width:100%;min-width:0}
++legend{white-space:normal;overflow-wrap:break-word}
++textarea{display:block;width:100%;min-width:0;max-width:100%;padding:12px;border:1px solid var(--muted);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;resize:vertical}
++input:not([type=radio]):not([type=checkbox]):not([type=hidden]),select,textarea{min-inline-size:0;max-inline-size:100%;font-size:max(1em,16px)}
++input[type=date]{min-width:0;-webkit-min-logical-width:0}
++.check,.theme-choice,.answer,.assignment-option{min-height:44px;min-width:0;align-items:center;overflow-wrap:break-word;cursor:pointer}
++.check input,.theme-choice input,.answer input,.assignment-option input{flex:0 0 auto;margin:0}
++.assignment-option>span,.theme-choice .swatch{min-width:0}
++.theme-choice .swatch{flex-shrink:0}
++code,.admin-code{overflow-wrap:anywhere;word-break:normal;max-inline-size:100%}
++.ten-frame{width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
++.ten-frame span{width:min(100%,48px);height:auto;aspect-ratio:1;margin:0 auto;font-size:clamp(.8rem,4vw,1rem)}
++[data-large=true]{--header-offset:16px}
++[data-large=true] .topbar,[data-large=true] .instruction-nav{position:static}
++[data-reduced=true]{scroll-behavior:auto}
++@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
++
++/* Tables: never compress a word or a destructive action into a narrow column.
++   A container query responds to actual available panel width, not just device width.
++   Older browsers keep the scrollable desktop table fallback. */
++.table-scroll{position:relative;width:100%;overflow-x:auto;overscroll-behavior-inline:contain;container-type:inline-size;margin-block:12px;padding:2px}
++.table-scroll:focus-visible{outline-offset:0}
++.responsive-table{width:100%;min-width:36rem;table-layout:auto}
++.responsive-table th,.responsive-table td{overflow-wrap:break-word;word-break:normal;padding:12px;vertical-align:top}
++.responsive-table th{font-weight:700}
++.responsive-table td:has(form){min-width:11rem}
++.responsive-table td form{margin:0}
++.responsive-table td form fieldset{min-width:0;padding:10px;margin:0}
++.responsive-table td form button{font-size:1em;min-height:44px}
++.responsive-table .cell-label{display:none}
++.cell-value{overflow-wrap:break-word}
++.cell-value button,.cell-value label{overflow-wrap:normal;word-break:normal}
++@container (max-width: 48rem){
++  .responsive-table{display:block;min-width:0;max-width:100%;border-collapse:separate}
++  /* Keep column headers in the accessibility tree. Explicit table/row/cell roles
++     in markup preserve table semantics when CSS changes visual display. */
++  .responsive-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
++  .responsive-table tbody{display:grid;gap:12px;min-width:0}
++  .responsive-table tr{display:block;min-width:0;padding:12px;border:1px solid var(--soft);border-radius:12px;background:var(--surface)}
++  .responsive-table td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start;gap:10px;min-width:0;padding:10px 0;border-bottom:1px solid var(--soft)}
++  .responsive-table td:first-child{padding-top:0}
++  .responsive-table td:last-child{border-bottom:0;padding-bottom:0}
++  .responsive-table .cell-label{display:block;color:var(--muted);font-weight:700;overflow-wrap:break-word}
++  .responsive-table .cell-value{min-width:0;max-width:100%}
++  .responsive-table td:has(form){display:block;min-width:0}
++  .responsive-table td:has(form) .cell-label{margin-bottom:6px}
++  .responsive-table td form fieldset{padding:12px}
++  .responsive-table td form .check{margin:0 0 10px}
++  .responsive-table td form button{width:100%;min-height:46px}
++}
++@container (max-width: 25rem){
++  .responsive-table td{grid-template-columns:minmax(0,1fr);gap:4px}
++  .responsive-table .cell-label{font-size:.9em}
++}
++
++/* Compact navigation on phones and tablets. Avoid a tall sticky header
++   obscuring the page and scroll-to-section destinations. */
++@media(max-width:1100px){
++  :root{--header-offset:16px}
++  .topbar,.instruction-nav{position:static}
++  .instruction-layout{grid-template-columns:minmax(0,1fr);gap:16px}
++  .instruction-nav,.assignment-workspace .instruction-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px;padding:12px;margin-bottom:0}
++  .instruction-nav .eyebrow{grid-column:1/-1}
++  .instruction-nav a{background:var(--bg);padding:10px}
++}
++@media(max-width:900px){
++  .workspace-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 16px;align-items:center}
++  .workspace-topbar .brand{gap:8px}
++  .workspace-topbar .brand-mark{width:44px;height:44px}
++  .workspace-menu{display:contents}
++  .workspace-menu .menu-toggle{display:inline-flex;gap:6px;min-height:44px;padding:8px 12px}
++  .workspace-menu .workspace-links{display:none;grid-column:1/-1;min-width:0}
++  .workspace-menu[data-open=true] .workspace-links{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding-block:8px 0;border-top:1px solid var(--soft)}
++  .workspace-links a{min-height:44px;padding:8px 10px;border-radius:8px;background:var(--bg)}
++  .workspace-links form button{width:100%}
++  .hero{grid-template-columns:minmax(0,1fr)}
++  .hero-art,.student-welcome,.section-banner{align-items:stretch}
++  .hero-art .mascot,.student-welcome .mascot,.workspace-mascot{align-self:center;width:min(240px,100%);height:auto}
++}
++@media(max-width:640px){
++  .content,.hero,.landing>.tiles{padding-inline:12px;padding-block:20px}
++  .panel,.tiles article,.map-stop,.login-panel,.list-card{padding:14px;border-radius:14px}
++  .hero-art,.student-welcome,.section-banner{padding:16px;border-radius:20px;gap:16px}
++  .login{padding:12px;align-items:start;padding-block-start:24px}
++  .login>.panel{width:min(100%,460px)}
++  .topbar:not(.workspace-topbar){padding:12px;gap:12px}
++  .topbar:not(.workspace-topbar) .actions{width:100%}
++  .topbar:not(.workspace-topbar) .actions>*{flex:1 1 auto}
++  .topbar:not(.workspace-topbar) .actions form button{width:100%}
++  .instruction-nav,.assignment-workspace .instruction-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
++  .instruction-nav a{font-size:.95em;line-height:1.35;padding:9px}
++  .theme-grid,.assignment-options,.two-up{grid-template-columns:minmax(0,1fr)}
++  .assignment-list .list-card{align-items:stretch;flex-direction:column}
++  .assignment-list .list-card .button{width:100%}
++  .assignment-form>button,.login-panel form>button{width:100%}
++  .actions>.button,.actions>button{flex:1 1 140px}
++  .practice .notice .button{display:flex;width:100%;margin:8px 0}
++  .practice .question{font-size:1.2em}
++  .answer{padding:12px}
++  .workspace-topbar .brand-copy strong{font-size:1em;line-height:1.25}
++  .hero-home h1,h1{font-size:clamp(1.8rem,7vw,2.6rem)}
++  [data-large=true] h1{font-size:clamp(2rem,8vw,3rem)}
++}
++@media(max-width:360px){
++  .workspace-topbar{padding-inline:10px}
++  .workspace-topbar .brand-mark{width:36px;height:36px}
++  .workspace-menu .menu-toggle{padding-inline:9px}
++  .instruction-nav,.assignment-workspace .instruction-nav{grid-template-columns:minmax(0,1fr)}
++}
+diff --git a/src/app/learning/page.tsx b/src/app/learning/page.tsx
+index a147b0e..db91a76 100644
+--- a/src/app/learning/page.tsx
++++ b/src/app/learning/page.tsx
+@@ -42,10 +42,10 @@ export default async function Learning({searchParams}:{searchParams:Promise<{mem
+  {query.notice&&['created','submitted','reviewed'].includes(query.notice)&&<p role="status" className="notice">{query.notice==='created'?'Assignment saved.':query.notice==='submitted'?'Your work was saved and sent to your teacher.':'Review saved.'}</p>}
+  {view==='create'&&<section className="panel"><h1>Create assignment</h1><p>Select activities from the current workbook practice library.</p>{learners.length?<CreateAssignmentForm membership={m.id} id={randomUUID()} learners={learners} items={library} student={selectedStudent}/>:<p>No eligible Grade 1 learners. Ask your administrator to check enrollments.</p>}</section>}
+  {view==='library'&&<><h1>Activity library</h1><p>17 draft workbook exercises. Choose activities in the assignment builder.</p><div className="tiles">{library.map(i=><article key={i.id}><h3>{i.title}</h3><p>Workbook page {i.page}</p><p>{i.skill.replaceAll('-',' ')}</p></article>)}</div><Link className="button" href={url({view:'create'})}>Create an assignment</Link></>}
+- {view==='students'&&<><h1>{selectedStudent?learners.find(l=>l.student_membership_id===selectedStudent)?.learner_name:'My students'}</h1>{selectedStudent?<><div className="actions"><Link className="button" href={url({view:'create',student:selectedStudent})}>Assign practice</Link><Link href={url({view:'students'})}>All students</Link></div><section className="panel"><h2>Recent practice responses</h2><p className="fine">Latest 50 responses, including assignment practice. These are not mastery scores.</p>{practice.length?<div className="table-scroll"><table><thead><tr><th>Activity</th><th>Answer</th><th>Result</th><th>Date (UTC)</th></tr></thead><tbody>{practice.map(e=><tr key={e.event_id}><td>{e.title}</td><td>{e.response}</td><td>{e.correct?'Correct':'Keep practicing'}</td><td>{e.created_at.slice(0,10)}</td></tr>)}</tbody></table></div>:<p>No responses yet.</p>}</section></>:<section className="panel"><form method="get" action="/learning"><input type="hidden" name="membership" value={m.id}/><input type="hidden" name="view" value="students"/><label>Find a learner<input name="q" defaultValue={query.q} maxLength={120}/></label><button>Search</button></form><div className="table-scroll"><table><thead><tr><th>Learner</th><th>Activities tried</th><th>Correct at least once</th><th>Action</th></tr></thead><tbody>{filteredLearners.map(l=><tr key={l.student_membership_id}><td><Link href={url({view:'students',student:l.student_membership_id})}>{l.learner_name}</Link></td><td>{l.activities}</td><td>{l.correct_activities}</td><td><Link href={url({view:'create',student:l.student_membership_id})}>Assign</Link></td></tr>)}</tbody></table></div>{!filteredLearners.length&&<p>No matching learners.</p>}</section>}</>}
++ {view==='students'&&<><h1>{selectedStudent?learners.find(l=>l.student_membership_id===selectedStudent)?.learner_name:'My students'}</h1>{selectedStudent?<><div className="actions"><Link className="button" href={url({view:'create',student:selectedStudent})}>Assign practice</Link><Link href={url({view:'students'})}>All students</Link></div><section className="panel"><h2>Recent practice responses</h2><p className="fine">Latest 50 responses, including assignment practice. These are not mastery scores.</p>{practice.length?<div className="table-scroll" role="region" aria-label="Recent practice responses" tabIndex={0}><table className="responsive-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Activity</th><th scope="col" role="columnheader">Answer</th><th scope="col" role="columnheader">Result</th><th scope="col" role="columnheader">Date (UTC)</th></tr></thead><tbody role="rowgroup">{practice.map(e=><tr role="row" key={e.event_id}><td role="cell"><span className="cell-label" aria-hidden="true">Activity</span><div className="cell-value">{e.title}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Answer</span><div className="cell-value">{e.response}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Result</span><div className="cell-value">{e.correct?'Correct':'Keep practicing'}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Date (UTC)</span><div className="cell-value">{e.created_at.slice(0,10)}</div></td></tr>)}</tbody></table></div>:<p>No responses yet.</p>}</section></>:<section className="panel"><form method="get" action="/learning"><input type="hidden" name="membership" value={m.id}/><input type="hidden" name="view" value="students"/><label>Find a learner<input name="q" defaultValue={query.q} maxLength={120}/></label><button>Search</button></form><div className="table-scroll" role="region" aria-label="Learner search results" tabIndex={0}><table className="responsive-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Learner</th><th scope="col" role="columnheader">Activities tried</th><th scope="col" role="columnheader">Correct at least once</th><th scope="col" role="columnheader">Action</th></tr></thead><tbody role="rowgroup">{filteredLearners.map(l=><tr role="row" key={l.student_membership_id}><td role="cell"><span className="cell-label" aria-hidden="true">Learner</span><div className="cell-value"><Link href={url({view:'students',student:l.student_membership_id})}>{l.learner_name}</Link></div></td><td role="cell"><span className="cell-label" aria-hidden="true">Activities tried</span><div className="cell-value">{l.activities}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Correct at least once</span><div className="cell-value">{l.correct_activities}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Action</span><div className="cell-value"><Link href={url({view:'create',student:l.student_membership_id})}>Assign</Link></div></td></tr>)}</tbody></table></div>{!filteredLearners.length&&<p>No matching learners.</p>}</section>}</>}
+  {(view==='list'||view==='review'||(view==='students'&&selectedStudent))&&<section className="panel"><h1>{view==='review'?'Review work':student?'My tasks':teacher?'Assignments':'Child assignments'}</h1>{teacher&&<Link className="button" href={url({view:'create',student:selectedStudent})}>+ Create assignment</Link>}{view==='review'&&<p>Submitted work awaits teacher review. Use next page to see older work.</p>}{visibleRows.length?<div className="assignment-list">{visibleRows.map(r=><article className="list-card" key={r.recipient_id}><div><h3>{r.title}</h3>{!student&&<p>{r.learner_name}</p>}<p className="fine">{r.item_count} activities · Due: {dateLabel(r.due_date)} · Round {r.round}</p><Status status={r.status}/></div><Link className="button secondary" href={url({recipient:r.recipient_id})}>{student&&['assigned','revision_requested'].includes(r.status)?'Start task':teacher&&r.status==='submitted'?'Review work':'View details'}</Link></article>)}</div>:<p>No {view==='review'?'submissions awaiting review on this page':'assignments here yet'}.</p>}<div className="actions">{offset>0&&<Link href={url({view:query.view,student:selectedStudent,offset:String(Math.max(0,offset-50))})}>Previous page</Link>}{rows.length>50&&<Link href={url({view:query.view,student:selectedStudent,offset:String(offset+50)})}>Next page</Link>}</div></section>}
+  {detail&&<><section className="panel"><Link href={url()}>← Back to assignments</Link><h1>{detail.title}</h1>{!student&&<p>Learner: {detail.learner_name}</p>}<p>Due: {dateLabel(detail.due_date)} · Round {detail.round}</p><Status status={detail.status}/><p className="assignment-instructions">{detail.instructions||'Complete all activities.'}</p><ul>{detail.items.map(i=><li key={i.id}>{library.find(x=>x.id===i.id)?.title??i.id}</li>)}</ul></section>
+- {detail.history.map(h=><section className="panel" key={h.round}><h2>Submission {h.round}</h2><p>{h.correct_count} of {detail.items.length} correct · {h.submitted_at.slice(0,10)} (UTC)</p>{teacher&&h.evidence&&<div className="table-scroll"><table><thead><tr><th>Activity</th><th>Student answer</th><th>Result</th></tr></thead><tbody>{h.evidence.map(e=><tr key={e.item_id}><td>{e.title}</td><td>{e.response}</td><td>{e.correct?'Correct':'Incorrect'}</td></tr>)}</tbody></table></div>}{h.decision&&<p>{statusLabels[h.decision]}</p>}{h.feedback&&<><h3>Teacher feedback</h3><p className="assignment-instructions">{h.feedback}</p>{teacher&&<p className="fine">{h.share_parent?'Shared with authorized parents':'Not shared with parents'}</p>}</>}</section>)}
++ {detail.history.map(h=><section className="panel" key={h.round}><h2>Submission {h.round}</h2><p>{h.correct_count} of {detail.items.length} correct · {h.submitted_at.slice(0,10)} (UTC)</p>{teacher&&h.evidence&&<div className="table-scroll" role="region" aria-label="Submission answers" tabIndex={0}><table className="responsive-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Activity</th><th scope="col" role="columnheader">Student answer</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup">{h.evidence.map(e=><tr role="row" key={e.item_id}><td role="cell"><span className="cell-label" aria-hidden="true">Activity</span><div className="cell-value">{e.title}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Student answer</span><div className="cell-value">{e.response}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Result</span><div className="cell-value">{e.correct?'Correct':'Incorrect'}</div></td></tr>)}</tbody></table></div>}{h.decision&&<p>{statusLabels[h.decision]}</p>}{h.feedback&&<><h3>Teacher feedback</h3><p className="assignment-instructions">{h.feedback}</p>{teacher&&<p className="fine">{h.share_parent?'Shared with authorized parents':'Not shared with parents'}</p>}</>}</section>)}
+  {student&&['assigned','revision_requested'].includes(detail.status)&&(()=>{const safeItems=detail.items.flatMap(i=>{const item=items.find(x=>x.id===i.id&&x.version===i.version);if(!item)return [];const {answer,...safe}=item;void answer;return [safe];});return safeItems.length===detail.items.length?<StudentAssignmentForm key={`${detail.recipient_id}:${detail.round}`} membership={m.id} detail={detail} items={safeItems}/>:<p className="notice">This activity version is unavailable. Ask your teacher.</p>;})()}
+  {teacher&&detail.status==='submitted'&&<section className="panel"><ReviewAssignmentForm key={`${detail.recipient_id}:${detail.round}`} membership={m.id} detail={detail}/></section>}</>}
+  <p className="fine">Synthetic accounts only. Online draft practice; no academic mastery or Change awards.</p>
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index c3c2665..dc418f1 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -10,7 +10,7 @@ export default function Home() {
+           <span>Funancial Literacy</span>
+         </div>
+         <div className="actions">
+-          <Link className="secondary" href="/workspace">
++          <Link className="button secondary" href="/workspace">
+             Open workspace
+           </Link>
+           <Link className="button" href="/login">
+@@ -31,7 +31,7 @@ export default function Home() {
+             <Link className="button" href="/workspace">
+               Enter Funancial Literacy
+             </Link>
+-            <Link className="secondary" href="/login">
++            <Link className="button secondary" href="/login">
+               Sign in to your account
+             </Link>
+           </div>
+diff --git a/src/app/student/page.tsx b/src/app/student/page.tsx
+index e273b2e..3efcb7a 100644
+--- a/src/app/student/page.tsx
++++ b/src/app/student/page.tsx
+@@ -58,7 +58,7 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
+             {progress && <Link className="button" href={`/student/practice?membership=${m.id}`}>
+               Start exploring →
+             </Link>}
+-            <Link className="secondary" href={`/settings?membership=${m.id}`}>
++            <Link className="button secondary" href={`/settings?membership=${m.id}`}>
+               Change theme
+             </Link>
+           </div>
+diff --git a/src/app/workspace/page.tsx b/src/app/workspace/page.tsx
+index 0aed706..ef6260a 100644
+--- a/src/app/workspace/page.tsx
++++ b/src/app/workspace/page.tsx
+@@ -34,7 +34,7 @@ export default async function Workspace() {
+           Funancial Literacy
+         </div>
+         <div className="actions">
+-          <Link className="secondary" href="/">
++          <Link className="button secondary" href="/">
+             Home
+           </Link>
+           <form action={signOut}>
+diff --git a/src/components/admin-forms.tsx b/src/components/admin-forms.tsx
+index 4c0a7ea..a20ac0e 100644
+--- a/src/components/admin-forms.tsx
++++ b/src/components/admin-forms.tsx
+@@ -9,5 +9,5 @@ export function AdminForm({membership,operation,children,label,confirmation}:{me
+ export function RosterForm({membership,id,orgs,district}:{membership:string;id:string;orgs:Org[];district:boolean}){
+  const [state,action,pending]=useActionState(adminAction,{});const [mode,setMode]=useState('single');const [role,setRole]=useState('student');const [editing,setEditing]=useState(true);
+  const preview=state.preview;
+- return <><form action={action} className="assignment-form" hidden={!!preview&&!editing}><input type="hidden" name="membership" value={membership}/><input type="hidden" name="operation" value="roster-preview"/><input type="hidden" name="id" value={id}/><input type="hidden" name="mode" value={mode}/><fieldset disabled={pending}><legend>Roster input</legend><label>Method<select value={mode} onChange={e=>setMode(e.target.value)}><option value="single">One account</option><option value="csv">Paste CSV (up to 100)</option></select></label>{mode==='single'?<><label>Confirmed Auth user UUID<input name="user_id" required maxLength={36}/></label><label>Display name<input name="display_name" required maxLength={120}/></label><label>Role<select name="role" value={role} onChange={e=>setRole(e.target.value)}><option value="student">Student</option><option value="teacher">Teacher</option><option value="parent">Parent</option>{district&&<option value="school_admin">School administrator</option>}</select></label><label>Organization<select name="organization_id" required key={role}><option value="">Choose</option>{orgs.filter(o=>o.kind===(['teacher','student'].includes(role)?'class':'school')).map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select></label>{role==='student'?<><label>Grade<select name="grade">{[1,2,3,4,5].map(g=><option key={g}>{g}</option>)}</select></label><label>Academic term<input name="term" required maxLength={80} placeholder="2026–2027"/></label></>:<><input type="hidden" name="grade" value=""/><input type="hidden" name="term" value=""/></>}</>:<><p>Exact header: <code>user_id,organization_id,role,display_name,grade,term</code>. Leave grade and term empty for adults. Use UUIDs from verified records.</p><label>CSV<textarea name="csv" rows={8} maxLength={64000} required/></label></>}<button disabled={pending} onClick={()=>setEditing(false)}>{pending?'Validating…':'Preview roster'}</button></fieldset></form>{preview&&!editing&&<form action={action}><input type="hidden" name="membership" value={membership}/><input type="hidden" name="operation" value="roster-apply"/><h3>Review {preview.length} validated rows</h3><div className="table-scroll"><table><thead><tr><th>Name</th><th>Role</th><th>Organization</th><th>Auth UUID</th><th>Grade / term</th></tr></thead><tbody>{preview.map(r=><tr key={r.user_id}><td>{r.display_name}</td><td>{r.role}</td><td>{orgs.find(o=>o.id===r.organization_id)?.name??r.organization_id}</td><td>{r.user_id}</td><td>{r.grade} {r.term}</td></tr>)}</tbody></table></div><label className="check"><input type="checkbox" name="confirmed" required/>I verified each identity and am authorized to grant access.</label><button disabled={pending}>{pending?'Saving…':'Apply roster atomically'}</button> <button type="button" className="secondary" disabled={pending} onClick={()=>setEditing(true)}>Edit input</button></form>}{state.error&&<p role="alert" className="notice">{state.error}</p>}</>;
++ return <><form action={action} className="assignment-form" hidden={!!preview&&!editing}><input type="hidden" name="membership" value={membership}/><input type="hidden" name="operation" value="roster-preview"/><input type="hidden" name="id" value={id}/><input type="hidden" name="mode" value={mode}/><fieldset disabled={pending}><legend>Roster input</legend><label>Method<select value={mode} onChange={e=>setMode(e.target.value)}><option value="single">One account</option><option value="csv">Paste CSV (up to 100)</option></select></label>{mode==='single'?<><label>Confirmed Auth user UUID<input name="user_id" required maxLength={36}/></label><label>Display name<input name="display_name" required maxLength={120}/></label><label>Role<select name="role" value={role} onChange={e=>setRole(e.target.value)}><option value="student">Student</option><option value="teacher">Teacher</option><option value="parent">Parent</option>{district&&<option value="school_admin">School administrator</option>}</select></label><label>Organization<select name="organization_id" required key={role}><option value="">Choose</option>{orgs.filter(o=>o.kind===(['teacher','student'].includes(role)?'class':'school')).map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select></label>{role==='student'?<><label>Grade<select name="grade">{[1,2,3,4,5].map(g=><option key={g}>{g}</option>)}</select></label><label>Academic term<input name="term" required maxLength={80} placeholder="2026–2027"/></label></>:<><input type="hidden" name="grade" value=""/><input type="hidden" name="term" value=""/></>}</>:<><p>Exact header: <code>user_id,organization_id,role,display_name,grade,term</code>. Leave grade and term empty for adults. Use UUIDs from verified records.</p><label>CSV<textarea name="csv" rows={8} maxLength={64000} required/></label></>}<button disabled={pending} onClick={()=>setEditing(false)}>{pending?'Validating…':'Preview roster'}</button></fieldset></form>{preview&&!editing&&<form action={action}><input type="hidden" name="membership" value={membership}/><input type="hidden" name="operation" value="roster-apply"/><h3>Review {preview.length} validated rows</h3><div className="table-scroll" role="region" aria-label="Roster import preview" tabIndex={0}><table className="responsive-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Role</th><th scope="col" role="columnheader">Organization</th><th scope="col" role="columnheader">Auth UUID</th><th scope="col" role="columnheader">Grade / term</th></tr></thead><tbody role="rowgroup">{preview.map(r=><tr role="row" key={r.user_id}><td role="cell"><span className="cell-label" aria-hidden="true">Name</span><div className="cell-value">{r.display_name}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Role</span><div className="cell-value">{r.role}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Organization</span><div className="cell-value">{orgs.find(o=>o.id===r.organization_id)?.name??r.organization_id}</div></td><td role="cell"><span className="cell-label" aria-hidden="true">Auth UUID</span><div className="cell-value"><code>{r.user_id}</code></div></td><td role="cell"><span className="cell-label" aria-hidden="true">Grade / term</span><div className="cell-value">{r.grade} {r.term}</div></td></tr>)}</tbody></table></div><label className="check"><input type="checkbox" name="confirmed" required/>I verified each identity and am authorized to grant access.</label><button disabled={pending}>{pending?'Saving…':'Apply roster atomically'}</button> <button type="button" className="secondary" disabled={pending} onClick={()=>setEditing(true)}>Edit input</button></form>}{state.error&&<p role="alert" className="notice">{state.error}</p>}</>;
+ }
+diff --git a/src/components/shell.tsx b/src/components/shell.tsx
+index 7e07081..e08d0ae 100644
+--- a/src/components/shell.tsx
++++ b/src/components/shell.tsx
+@@ -1,5 +1,6 @@
+ import Link from 'next/link';
+ import {Brand} from './brand';
++import {WorkspaceMenu} from './workspace-menu';
+ import type {Preferences} from '@/lib/theme/preferences';
+ import {signOut} from '@/app/login/actions';
+ 
+@@ -23,7 +24,7 @@ export function Shell({
+       data-reduced={p.reduced_motion}
+       data-density={kind === 'adult' ? p.density : 'comfortable'}
+     >
+-      <header className="topbar">
++      <header className="topbar workspace-topbar">
+         <Link className="brand" href={`/${kind}?membership=${membership}`}>
+           <Brand width={54} height={54} />
+           <span className="brand-copy">
+@@ -31,14 +32,14 @@ export function Shell({
+             <small>Make it Make Cents!</small>
+           </span>
+         </Link>
+-        <nav aria-label="Workspace">
++        <WorkspaceMenu>
+           <Link href={`/${kind}?membership=${membership}`}>Dashboard</Link>
+           <Link href={`/settings?membership=${membership}`}>Appearance</Link>
+           <Link href="/workspace">Switch workspace</Link>
+           <form action={signOut}>
+             <button className="secondary">Sign out</button>
+           </form>
+-        </nav>
++        </WorkspaceMenu>
+       </header>
+       <section className="content">{children}</section>
+     </main>
+diff --git a/src/components/workspace-menu.tsx b/src/components/workspace-menu.tsx
+new file mode 100644
+index 0000000..dda3661
+--- /dev/null
++++ b/src/components/workspace-menu.tsx
+@@ -0,0 +1,27 @@
++'use client';
++
++import {useId, useState, type ReactNode} from 'react';
++
++/** A single navigation tree for every screen size, including the sign-out form. */
++export function WorkspaceMenu({children}: {children: ReactNode}) {
++  const id = useId();
++  const [open, setOpen] = useState(false);
++  return (
++    <div className="workspace-menu" data-open={open} onKeyDown={event => {
++      if (event.key === 'Escape' && open) {
++        setOpen(false);
++        event.currentTarget.querySelector('button')?.focus();
++      }
++    }}>
++      <button type="button" className="secondary menu-toggle" aria-controls={id}
++        aria-expanded={open} onClick={() => setOpen(value => !value)}>
++        <span aria-hidden="true">{open ? '×' : '☰'}</span> Menu
++      </button>
++      <nav id={id} aria-label="Workspace" className="workspace-links" onClick={event => {
++        if (event.target instanceof Element && event.target.closest('a')) setOpen(false);
++      }}>
++        {children}
++      </nav>
++    </div>
++  );
++}
+diff --git a/tests/responsive.test.mjs b/tests/responsive.test.mjs
+new file mode 100644
+index 0000000..324f26e
+--- /dev/null
++++ b/tests/responsive.test.mjs
+@@ -0,0 +1,48 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync,readdirSync} from 'node:fs';
++const root=new URL('../',import.meta.url);
++const read=p=>readFileSync(new URL(p,root),'utf8');
++
++test('every application data table has matching accessible headers and narrow-screen labels',()=>{
++  let count=0;
++  for(const path of readdirSync(new URL('src/',root),{recursive:true})){
++    if(!path.endsWith('.tsx'))continue;
++    const source=read('src/'+path);
++    for(const [table] of source.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/g)){
++      count++;
++      assert.match(table,/className="responsive-table" role="table"/);
++      assert.match(table,/<thead role="rowgroup">/);
++      const headers=[...table.matchAll(/<th scope="col" role="columnheader">([^<]+)<\/th>/g)].map(x=>x[1]);
++      const labels=[...table.matchAll(/<span className="cell-label" aria-hidden="true">([^<]+)<\/span>/g)].map(x=>x[1]);
++      assert.ok(headers.length>0,path);
++      assert.deepEqual(labels,headers,path);
++      assert.equal((table.match(/<td role="cell">/g)||[]).length,headers.length,path);
++    }
++  }
++  assert.equal(count,10);
++});
++test('responsive table rules retain readable cells and a contained scrolling fallback',()=>{
++  const css=read('src/app/globals.css');
++  assert.match(css,/\.table-scroll\{position:relative;[^}]*overflow-x:auto;[^}]*container-type:inline-size/);
++  assert.match(css,/@container \(max-width: 48rem\)/);
++  assert.match(css,/@container \(max-width: 25rem\)/);
++  assert.match(css,/\.responsive-table td:has\(form\)\{display:block;min-width:0\}/);
++  assert.match(css,/\.responsive-table td form button\{width:100%;min-height:46px\}/);
++  assert.doesNotMatch(css,/overflow-x:\s*hidden/);
++});
++test('workspace navigation is one disclosure with accessible state and existing sign-out action',()=>{
++  const shell=read('src/components/shell.tsx'), menu=read('src/components/workspace-menu.tsx');
++  assert.match(shell,/<WorkspaceMenu>/);
++  assert.equal((shell.match(/action=\{signOut\}/g)||[]).length,1);
++  assert.match(menu,/aria-controls=\{id\}/);
++  assert.match(menu,/aria-expanded=\{open\}/);
++  assert.match(menu,/event.key === 'Escape'/);
++  assert.match(menu,/event.target.closest\('a'\)/);
++});
++test('administrator destructive actions retain required confirmation and form fields',()=>{
++  const page=read('src/app/admin/page.tsx'),form=read('src/components/admin-forms.tsx');
++  assert.match(page,/operation="active"[^>]*confirmation=\{x.active\?'Confirm deactivation':'Confirm reactivation'\}/);
++  assert.match(page,/operation="guardian" label="Revoke" confirmation="Confirm revocation"/);
++  assert.match(form,/type="checkbox" name="confirmed" required/);
++});

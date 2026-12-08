@@ -96,3 +96,136 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;bor
 .instruction-layout{display:grid;grid-template-columns:minmax(165px,215px) minmax(0,1fr);gap:24px;align-items:start}.instruction-main{min-width:0}.instruction-nav{display:grid;gap:8px;padding:18px;background:var(--surface);border:1px solid var(--soft);border-radius:18px;position:sticky;top:110px}.instruction-nav a{padding:10px 12px;border-radius:9px;font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}.instruction-nav a:hover{background:var(--soft)}.instruction-nav .eyebrow{margin-bottom:0}.assignment-workspace .instruction-nav{display:flex;flex-wrap:wrap;align-items:center;position:static;margin-bottom:20px}.assignment-list{display:grid;gap:12px;margin:20px 0}.assignment-list .list-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface)}.assignment-list h3,.assignment-list p{margin-bottom:6px}.assignment-status{display:inline-block;background:var(--soft);color:var(--ink);border-radius:30px;padding:6px 12px;font-weight:700}.assignment-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px}.assignment-option{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--soft);border-radius:12px;margin:0;min-height:58px}.assignment-option small{display:block;color:var(--muted);font-weight:400}.assignment-form textarea{display:block;width:100%;resize:vertical;border:1px solid var(--muted);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;padding:12px}.assignment-instructions{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:16px}.assignment-form fieldset.panel{margin:20px 0}.assignment-form legend{padding:4px 8px}.button.secondary{border:2px solid var(--accent);color:var(--ink);background:var(--surface)}@media(max-width:800px){.instruction-layout{grid-template-columns:1fr}.instruction-nav{position:static;display:flex;flex-wrap:wrap;align-items:center}.instruction-nav a{padding:8px}}
 
 .admin-code{display:block;overflow-wrap:anywhere;user-select:all;font-size:1rem}.instruction-main section[id]{scroll-margin-top:120px}.instruction-main td form fieldset{padding:8px;margin:0}.instruction-main td form button{font-size:.9rem}.instruction-main textarea{max-width:100%}
+
+/* v0.4.1 responsive foundation. Preserve theme tokens and native controls. */
+:root{--header-offset:120px}
+.content,.panel,.login-panel,.hero>*,.student-welcome>*,.section-banner>*,
+.tiles>*,.map>*,.theme-grid>*,.stack-list>*,.assignment-list>*,.assignment-options>*,
+.instruction-layout>*,.instruction-nav,.assignment-list .list-card>*,.panel-header>*,
+.assignment-form,fieldset,legend,.table-scroll,.cell-value,.brand-copy,.workspace-menu{
+  min-inline-size:0;max-inline-size:100%;
+}
+main,section,article,form{overflow-wrap:break-word}
+.content .panel+.panel{margin-block-start:16px}
+button,.button{max-inline-size:100%;white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;min-inline-size:0;line-height:1.35}
+.secondary.button{border-color:var(--accent)}
+.brand-mark{flex-shrink:0}
+.brand{min-inline-size:0;max-inline-size:100%;overflow-wrap:normal}
+.workspace-menu{display:flex;align-items:center}
+.menu-toggle{display:none}
+.workspace-links form{margin:0}
+.topbar .actions,.workspace-links{max-inline-size:100%}
+.topbar .actions a,.instruction-nav a{min-height:44px}
+.instruction-nav a{overflow-wrap:normal;word-break:normal}
+.instruction-main section[id]{scroll-margin-top:var(--header-offset)}
+.panel-header,.progress-row{flex-wrap:wrap}
+.progress-card,.list-card{background:var(--surface)}
+fieldset{width:100%;min-width:0}
+legend{white-space:normal;overflow-wrap:break-word}
+textarea{display:block;width:100%;min-width:0;max-width:100%;padding:12px;border:1px solid var(--muted);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;resize:vertical}
+input:not([type=radio]):not([type=checkbox]):not([type=hidden]),select,textarea{min-inline-size:0;max-inline-size:100%;font-size:max(1em,16px)}
+input[type=date]{min-width:0;-webkit-min-logical-width:0}
+.check,.theme-choice,.answer,.assignment-option{min-height:44px;min-width:0;align-items:center;overflow-wrap:break-word;cursor:pointer}
+.check input,.theme-choice input,.answer input,.assignment-option input{flex:0 0 auto;margin:0}
+.assignment-option>span,.theme-choice .swatch{min-width:0}
+.theme-choice .swatch{flex-shrink:0}
+code,.admin-code{overflow-wrap:anywhere;word-break:normal;max-inline-size:100%}
+.ten-frame{width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.ten-frame span{width:min(100%,48px);height:auto;aspect-ratio:1;margin:0 auto;font-size:clamp(.8rem,4vw,1rem)}
+[data-large=true]{--header-offset:16px}
+[data-large=true] .topbar,[data-large=true] .instruction-nav{position:static}
+[data-reduced=true]{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Tables: never compress a word or a destructive action into a narrow column.
+   A container query responds to actual available panel width, not just device width.
+   Older browsers keep the scrollable desktop table fallback. */
+.table-scroll{position:relative;width:100%;overflow-x:auto;overscroll-behavior-inline:contain;container-type:inline-size;margin-block:12px;padding:2px}
+.table-scroll:focus-visible{outline-offset:0}
+.responsive-table{width:100%;min-width:36rem;table-layout:auto}
+.responsive-table th,.responsive-table td{overflow-wrap:break-word;word-break:normal;padding:12px;vertical-align:top}
+.responsive-table th{font-weight:700}
+.responsive-table td:has(form){min-width:11rem}
+.responsive-table td form{margin:0}
+.responsive-table td form fieldset{min-width:0;padding:10px;margin:0}
+.responsive-table td form button{font-size:1em;min-height:44px}
+.responsive-table .cell-label{display:none}
+.cell-value{overflow-wrap:break-word}
+.cell-value button,.cell-value label{overflow-wrap:normal;word-break:normal}
+@container (max-width: 48rem){
+  .responsive-table{display:block;min-width:0;max-width:100%;border-collapse:separate}
+  /* Keep column headers in the accessibility tree. Explicit table/row/cell roles
+     in markup preserve table semantics when CSS changes visual display. */
+  .responsive-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+  .responsive-table tbody{display:grid;gap:12px;min-width:0}
+  .responsive-table tr{display:block;min-width:0;padding:12px;border:1px solid var(--soft);border-radius:12px;background:var(--surface)}
+  .responsive-table td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start;gap:10px;min-width:0;padding:10px 0;border-bottom:1px solid var(--soft)}
+  .responsive-table td:first-child{padding-top:0}
+  .responsive-table td:last-child{border-bottom:0;padding-bottom:0}
+  .responsive-table .cell-label{display:block;color:var(--muted);font-weight:700;overflow-wrap:break-word}
+  .responsive-table .cell-value{min-width:0;max-width:100%}
+  .responsive-table td:has(form){display:block;min-width:0}
+  .responsive-table td:has(form) .cell-label{margin-bottom:6px}
+  .responsive-table td form fieldset{padding:12px}
+  .responsive-table td form .check{margin:0 0 10px}
+  .responsive-table td form button{width:100%;min-height:46px}
+}
+@container (max-width: 25rem){
+  .responsive-table td{grid-template-columns:minmax(0,1fr);gap:4px}
+  .responsive-table .cell-label{font-size:.9em}
+}
+
+/* Compact navigation on phones and tablets. Avoid a tall sticky header
+   obscuring the page and scroll-to-section destinations. */
+@media(max-width:1100px){
+  :root{--header-offset:16px}
+  .topbar,.instruction-nav{position:static}
+  .instruction-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+  .instruction-nav,.assignment-workspace .instruction-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px;padding:12px;margin-bottom:0}
+  .instruction-nav .eyebrow{grid-column:1/-1}
+  .instruction-nav a{background:var(--bg);padding:10px}
+}
+@media(max-width:900px){
+  .workspace-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 16px;align-items:center}
+  .workspace-topbar .brand{gap:8px}
+  .workspace-topbar .brand-mark{width:44px;height:44px}
+  .workspace-menu{display:contents}
+  .workspace-menu .menu-toggle{display:inline-flex;gap:6px;min-height:44px;padding:8px 12px}
+  .workspace-menu .workspace-links{display:none;grid-column:1/-1;min-width:0}
+  .workspace-menu[data-open=true] .workspace-links{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding-block:8px 0;border-top:1px solid var(--soft)}
+  .workspace-links a{min-height:44px;padding:8px 10px;border-radius:8px;background:var(--bg)}
+  .workspace-links form button{width:100%}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-art,.student-welcome,.section-banner{align-items:stretch}
+  .hero-art .mascot,.student-welcome .mascot,.workspace-mascot{align-self:center;width:min(240px,100%);height:auto}
+}
+@media(max-width:640px){
+  .content,.hero,.landing>.tiles{padding-inline:12px;padding-block:20px}
+  .panel,.tiles article,.map-stop,.login-panel,.list-card{padding:14px;border-radius:14px}
+  .hero-art,.student-welcome,.section-banner{padding:16px;border-radius:20px;gap:16px}
+  .login{padding:12px;align-items:start;padding-block-start:24px}
+  .login>.panel{width:min(100%,460px)}
+  .topbar:not(.workspace-topbar){padding:12px;gap:12px}
+  .topbar:not(.workspace-topbar) .actions{width:100%}
+  .topbar:not(.workspace-topbar) .actions>*{flex:1 1 auto}
+  .topbar:not(.workspace-topbar) .actions form button{width:100%}
+  .instruction-nav,.assignment-workspace .instruction-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .instruction-nav a{font-size:.95em;line-height:1.35;padding:9px}
+  .theme-grid,.assignment-options,.two-up{grid-template-columns:minmax(0,1fr)}
+  .assignment-list .list-card{align-items:stretch;flex-direction:column}
+  .assignment-list .list-card .button{width:100%}
+  .assignment-form>button,.login-panel form>button{width:100%}
+  .actions>.button,.actions>button{flex:1 1 140px}
+  .practice .notice .button{display:flex;width:100%;margin:8px 0}
+  .practice .question{font-size:1.2em}
+  .answer{padding:12px}
+  .workspace-topbar .brand-copy strong{font-size:1em;line-height:1.25}
+  .hero-home h1,h1{font-size:clamp(1.8rem,7vw,2.6rem)}
+  [data-large=true] h1{font-size:clamp(2rem,8vw,3rem)}
+}
+@media(max-width:360px){
+  .workspace-topbar{padding-inline:10px}
+  .workspace-topbar .brand-mark{width:36px;height:36px}
+  .workspace-menu .menu-toggle{padding-inline:9px}
+  .instruction-nav,.assignment-workspace .instruction-nav{grid-template-columns:minmax(0,1fr)}
+}

@@ -110,29 +110,29 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
               </div>
             </div>
             {roster.length ? (
-              <div className="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Learner</th>
-                      <th>Grade</th>
-                      <th>Activities tried</th>
-                      <th>Correct at least once</th>
-                      <th>Recommended next step</th>
+              <div className="table-scroll" role="region" aria-label="Class roster" tabIndex={0}>
+                <table className="responsive-table" role="table">
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th scope="col" role="columnheader">Learner</th>
+                      <th scope="col" role="columnheader">Grade</th>
+                      <th scope="col" role="columnheader">Activities tried</th>
+                      <th scope="col" role="columnheader">Correct at least once</th>
+                      <th scope="col" role="columnheader">Recommended next step</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody role="rowgroup">
                     {roster.map((row) => (
-                      <tr key={row.student_membership_id}>
-                        <td>
+                      <tr role="row" key={row.student_membership_id}>
+                        <td role="cell"><span className="cell-label" aria-hidden="true">Learner</span><div className="cell-value">
                           <strong><Link href={learningUrl(m.id,{view:'students',student:row.student_membership_id})}>{row.learner_name}</Link></strong>
-                        </td>
-                        <td>{row.grade}</td>
-                        <td>{row.activities}</td>
-                        <td>{row.correct_activities}</td>
-                        <td>
+                        </div></td>
+                        <td role="cell"><span className="cell-label" aria-hidden="true">Grade</span><div className="cell-value">{row.grade}</div></td>
+                        <td role="cell"><span className="cell-label" aria-hidden="true">Activities tried</span><div className="cell-value">{row.activities}</div></td>
+                        <td role="cell"><span className="cell-label" aria-hidden="true">Correct at least once</span><div className="cell-value">{row.correct_activities}</div></td>
+                        <td role="cell"><span className="cell-label" aria-hidden="true">Recommended next step</span><div className="cell-value">
                           <span className={recommendationClass(row)}>{row.recommended_next_step}</span>
-                        </td>
+                        </div></td>
                       </tr>
                     ))}
                   </tbody>
@@ -147,23 +147,23 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
             <section className="panel">
               <h2>Skill activity summary</h2>
               {skillSummary.length ? (
-                <div className="table-scroll">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Skill</th>
-                        <th>Learners attempted</th>
-                        <th>Total attempts</th>
-                        <th>Correct attempts</th>
+                <div className="table-scroll" role="region" aria-label="Skill activity summary" tabIndex={0}>
+                  <table className="responsive-table" role="table">
+                    <thead role="rowgroup">
+                      <tr role="row">
+                        <th scope="col" role="columnheader">Skill</th>
+                        <th scope="col" role="columnheader">Learners attempted</th>
+                        <th scope="col" role="columnheader">Total attempts</th>
+                        <th scope="col" role="columnheader">Correct attempts</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <tbody role="rowgroup">
                       {skillSummary.map((row) => (
-                        <tr key={row.skill}>
-                          <td>{row.skill}</td>
-                          <td>{row.learners_attempted}</td>
-                          <td>{row.total_attempts}</td>
-                          <td>{row.correct_attempts}</td>
+                        <tr role="row" key={row.skill}>
+                          <td role="cell"><span className="cell-label" aria-hidden="true">Skill</span><div className="cell-value">{row.skill}</div></td>
+                          <td role="cell"><span className="cell-label" aria-hidden="true">Learners attempted</span><div className="cell-value">{row.learners_attempted}</div></td>
+                          <td role="cell"><span className="cell-label" aria-hidden="true">Total attempts</span><div className="cell-value">{row.total_attempts}</div></td>
+                          <td role="cell"><span className="cell-label" aria-hidden="true">Correct attempts</span><div className="cell-value">{row.correct_attempts}</div></td>
                         </tr>
                       ))}
                     </tbody>
@@ -224,27 +224,27 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
           <section className="panel">
             <h2>Your children’s learning progress</h2>
             {familyRoster.length ? (
-              <div className="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Learner</th>
-                      <th>Grade</th>
-                      <th>Activities tried</th>
-                      <th>Correct at least once</th>
-                      <th>Learning goal</th>
+              <div className="table-scroll" role="region" aria-label="Child learning progress" tabIndex={0}>
+                <table className="responsive-table" role="table">
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th scope="col" role="columnheader">Learner</th>
+                      <th scope="col" role="columnheader">Grade</th>
+                      <th scope="col" role="columnheader">Activities tried</th>
+                      <th scope="col" role="columnheader">Correct at least once</th>
+                      <th scope="col" role="columnheader">Learning goal</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody role="rowgroup">
                     {familyRoster.map((row) => (
-                      <tr key={row.student_membership_id}>
-                        <td>
+                      <tr role="row" key={row.student_membership_id}>
+                        <td role="cell"><span className="cell-label" aria-hidden="true">Learner</span><div className="cell-value">
                           <strong>{row.learner_name}</strong>
-                        </td>
-                        <td>{row.grade}</td>
-                        <td>{row.activities}</td>
-                        <td>{row.correct_activities}</td>
-                        <td>{row.learning_goal ?? 'Keep practicing one small step at a time.'}</td>
+                        </div></td>
+                        <td role="cell"><span className="cell-label" aria-hidden="true">Grade</span><div className="cell-value">{row.grade}</div></td>
+                        <td role="cell"><span className="cell-label" aria-hidden="true">Activities tried</span><div className="cell-value">{row.activities}</div></td>
+                        <td role="cell"><span className="cell-label" aria-hidden="true">Correct at least once</span><div className="cell-value">{row.correct_activities}</div></td>
+                        <td role="cell"><span className="cell-label" aria-hidden="true">Learning goal</span><div className="cell-value">{row.learning_goal ?? 'Keep practicing one small step at a time.'}</div></td>
                       </tr>
                     ))}
                   </tbody>
