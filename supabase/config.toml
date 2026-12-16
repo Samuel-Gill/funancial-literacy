@@ -17,3 +17,11 @@ site_url = "http://localhost:3000"
 enable_signup = false
 [db.seed]
 enabled = false
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[auth.email.template.recovery]
+subject = "Your Funancial Literacy account code"
+content_path = "./supabase/templates/recovery.html"

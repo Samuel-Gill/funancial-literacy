@@ -22,3 +22,18 @@ See `public/content/grade1-practice-v1.json` for every question's page, skill, s
 - npm registry lookup failed with EAI_AGAIN DNS error; dependencies not installed. Next.js build, TypeScript, lint, browser tests and full accessibility checks not executed.
 - Docker, Supabase CLI and psql not available; migrations and local integration suite not executed. Do not use real student data until executed and reviewed.
 - Production deployment not performed. No URL or credentials generated.
+
+## Current v0.4.2 mapping
+
+The foundation results above record their original verification date and scope. Use the current [QA register](QA_v0.4.2.md) and [audit](AUDIT_v0.4.2.md) for release decisions.
+
+| Release brief and governing areas | Implementation | Evidence or remaining gate |
+|---|---|---|
+| A, L · PRD 23–25 and 29–33 | Baseline reconstruction, grants and UI review | Audit register, baseline vs release commands and clean patch checks |
+| B, C · PRD 3–6, 18 | Admin directory, profile editor, membership revision, enrollment and private.profile_changes | Local lifecycle and browser tests, cross-school transfers require review |
+| D · PRD 5, master 9, 29 | Server-only Auth, request marker, idempotent finalizer, provider code activation | Local full workflow, interruption, revocation and duplicate tests. Hosted delivery pending |
+| E, F · PRD 3–5 | Server-side selectors, filters and pagination, guardian RPC, additional adult roles, legacy CSV | Administration, lifecycle and browser tests. Bulk identity creation deferred |
+| G, H · master 10–12, 31 | Verified role header, admin shell, theme-aware responsive tables, dialogs | Chromium layouts and keyboard cancellation. Device, screen-reader and zoom review outstanding |
+| I, J · master 9, 39–41 | Workspace routing, scoped preference, central MFA policy, operator-only windows | Unit tests, direct RPC policies, authenticated browser tests and TOTP |
+| K, L · PRD 7–10, 15–17 | Existing Money Map, teacher tools, assignments, private rounds, shared feedback, public fallback | Local practice, assignments, family isolation and browser checks. No new curricula or private offline cache |
+| Delivery · master 45–48 | Package, health, versioned migration, operations, reversible code patch | Release manifest and independent reconstruction. No deployment or production certification |

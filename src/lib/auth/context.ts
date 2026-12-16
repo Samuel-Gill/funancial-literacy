@@ -1,73 +1,67 @@
 import 'server-only';
 import { redirect } from 'next/navigation';
+import { cookies } from 'next/headers';
 import { db } from '@/lib/supabase/server';
+import { dashboard, destination, isAdmin, labels } from './workspaces.mjs';
 
 export type Membership = {
   id: string;
   tenant_id: string;
-  role: string;
-  organization_id: string | null;
-  tenants: { name: string } | null;
+  role: keyof typeof labels;
+  organization_id: string;
+  tenants: { name: string };
+  organization: string;
+  parent: string | null;
+  verified: boolean;
+  multiple: boolean;
+  relaxed_until: string | null;
 };
-type MembershipRow = Omit<Membership, 'tenants'>;
 
 export async function context() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
     redirect('/login?state=setup');
   }
-  const client = await db();
-  const { data: { user }, error } = await client.auth.getUser();
+  const session = await db();
+  const {
+    data: { user },
+    error,
+  } = await session.auth.getUser();
   if (error || !user) redirect('/login');
-
-  // Keep both reads under the caller's existing RLS-protected session.
-  // Avoid relying on PostgREST embedded relationship resolution here.
-  const membershipResult = await client.from('memberships')
-    .select('id,tenant_id,role,organization_id')
-    .eq('user_id', user.id)
-    .eq('active', true)
-    .order('id')
-    .limit(100);
-  if (membershipResult.error) {
-    console.error('[auth.context] Membership lookup failed', {
-      code: membershipResult.error.code || 'unknown',
-      status: membershipResult.status,
-    });
+  const client = await db(user.id);
+  const result = await client.rpc('my_workspaces');
+  if (result.error || !Array.isArray(result.data)) {
+    console.error('[auth.workspaces]', { status: result.status });
     throw new Error('Could not read assigned access');
   }
-  const rows: MembershipRow[] = membershipResult.data ?? [];
-  if (rows.length === 0) return { client, user, memberships: [] as Membership[] };
-
-  const tenantIds = [...new Set(rows.map(row => row.tenant_id))];
-  const tenantResult = await client.from('tenants')
-    .select('id,name')
-    .in('id', tenantIds)
-    .eq('active', true);
-  if (tenantResult.error) {
-    console.error('[auth.context] Tenant lookup failed', {
-      code: tenantResult.error.code || 'unknown',
-      status: tenantResult.status,
-    });
-    throw new Error('Could not read assigned access');
-  }
-  const names = new Map<string, string>();
-  for (const row of tenantResult.data ?? []) names.set(row.id, row.name);
-  const memberships: Membership[] = [];
-  for (const row of rows) {
-    const name = names.get(row.tenant_id);
-    // Fail closed if the tenant is no longer visible or active.
-    if (name !== undefined) memberships.push({ ...row, tenants: { name } });
-  }
-  if (memberships.length !== rows.length) {
-    console.warn('[auth.context] Memberships omitted because tenant is not visible', {
-      count: rows.length - memberships.length,
-    });
-  }
+  const memberships = (result.data as Omit<Membership, 'multiple'>[]).map((m) => ({
+    ...m,
+    multiple: result.data.length > 1,
+  }));
   return { client, user, memberships };
 }
 
-export async function requireMembership(id: string | undefined, kind: 'student' | 'adult' | 'either') {
+export async function preferred(memberships: Membership[]) {
+  return destination(memberships, (await cookies()).get('fl-workspace')?.value);
+}
+
+export async function requireMembership(
+  id: string | undefined,
+  kind: 'student' | 'adult' | 'either',
+  verificationPage = false,
+) {
   const c = await context();
-  const m = c.memberships.find(x => x.id === id && (kind === 'either' || (kind === 'student' ? x.role === 'student' : x.role !== 'student')));
-  if (!m) redirect('/workspace');
+  const m = c.memberships.find(
+    (x) =>
+      x.id === id &&
+      (kind === 'either' || (kind === 'student' ? x.role === 'student' : x.role !== 'student')),
+  );
+  if (!m) redirect(await preferred(c.memberships));
+  if (!verificationPage && isAdmin(m.role) && !m.verified && !m.relaxed_until) redirect(dashboard(m));
   return { ...c, m };
+}
+
+export async function requireAdmin(id: string | undefined, verificationPage = false) {
+  const c = await requireMembership(id, 'adult', verificationPage);
+  if (!isAdmin(c.m.role)) redirect(dashboard(c.m));
+  return c;
 }

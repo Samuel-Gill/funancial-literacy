@@ -1,22 +1,31 @@
-# Funancial Literacy — development foundation v0.1
+# Funancial Literacy v0.4.2
 
-Make it Make Cents! · Turning Challenges into Change!
+**Make it Make Cents!** · Turning Challenges into Change!
 
-**Local/synthetic development only. Not a production release.** This package contains Phase 0 architecture documentation, a partial Phase 1 foundation, and a small Grade 1 practice slice. It does not yet implement the full 48-section master specification. No deployment or cloud accounts were created.
+This is a private, synthetic staging release. A district administrator can create a school and classrooms, invite a school administrator, correct an enrollment and manage family access. Teachers assign the 17 Grade 1 practice activities. Grades 2–5 have enrollment support only. The learner’s Money Map, scoring, review and family visibility continue to use server-checked enrollment and relationship rules.
 
-## Start locally
+## Start with the release documents
 
-Prerequisites: Node.js 22, npm, Docker, and a supported Supabase CLI. Check current compatibility with the official Next.js and Supabase documentation before installing. The package manifest uses major-version ranges because registry access was unavailable during authoring; `npm install` must generate a lockfile, which should be committed after review. Never deploy unreviewed dependencies.
+Read the [corrective patch and protected staging guide](docs/STAGING_v0.4.2.md) first for the December 15 revision. It supersedes earlier activation status and hosted setup guidance.
+
+- [Release notes and remaining work](docs/RELEASE_NOTES_v0.4.2.md)
+- [Operator instructions, migration, activation mail, optional staging MFA and recovery](docs/OPERATIONS_v0.4.2.md)
+- [Baseline audit and security review](docs/AUDIT_v0.4.2.md)
+- [Test results and acceptance guide](docs/QA_v0.4.2.md)
+- [Architecture](docs/ARCHITECTURE.md) and [requirements traceability](docs/TRACEABILITY.md)
+
+## Local setup
+
+Use Node.js 22, npm, Docker and the Supabase CLI. No linked environment is required. Start a fresh disposable local stack from this directory. Keep personal information, hosted keys and real mail out of local testing.
 
 ```sh
-npm install
+npm ci
 npx supabase start
-npx supabase db reset # LOCAL development database only; resets local data
-cp .env.example .env.local
 npx supabase status
+cp .env.example .env.local
 ```
 
-Copy the local project URL and publishable/anon key into `.env.local`. Copy the local service-role key into `SUPABASE_LOCAL_SERVICE_ROLE_KEY` only for the synthetic seed script. The web application does not need the service-role key. Never commit `.env.local`, use real student records, or reuse the synthetic password in a live environment.
+Set the local URL and publishable key in the copy. Supply the local elevated key to the **seed script only** through `SUPABASE_LOCAL_SERVICE_ROLE_KEY`. Set `SUPABASE_SECRET_KEY` separately on the server to test in-app Auth creation. See the operator guide for configuration and the test email inbox. Leave the MFA exception variables empty for normal verification.
 
 ```sh
 npm run seed:local
@@ -27,35 +36,18 @@ npm run build
 npm run dev
 ```
 
-Visit http://localhost:3000. Synthetic account emails: `student@funancial.invalid`, `teacher@funancial.invalid`, `parent@funancial.invalid`, `other@funancial.invalid`. All use the local-only password printed by the seed script. The first three belong to one demo tenant; the last belongs to a different tenant. Sign in, choose the workspace, then open Appearance or the Grade 1 Money Map. Teacher and parent practice summaries should change after the student records an answer. Counts are participation and eventual correctness, not academic mastery.
+Open http://localhost:3000/login. The disposable seed creates `district_admin`, `platform_admin`, `student`, `teacher`, `parent` and `other` at `@funancial.invalid`. The seed-only synthetic password is `LocalOnly-Funancial-2026!`. Never reuse it outside the disposable local stack. The seed is a fixture initializer and can re-enable fixture memberships. Use a new database for each integration run.
 
-Run the local adversarial integration checks after seeding:
+## Correct a placement
 
-```sh
-node --env-file=.env.local scripts/test-local-access.mjs
-```
+Open **Student enrollments**, choose a learner and verify school, class and term. In **Correct student enrollment** select Grade 1, give a short reason, check the confirmation and save. The teacher can now select that learner in **Create assignment**. A classroom move is separate. Complete outstanding work before a move. Use the review process in the operator guide for school transfers or annual promotion.
 
-The integration test writes synthetic practice evidence. Use a disposable local database. The test checks cross-tenant access, role access, duplicate event replay, changed-payload rejection and scoped summaries. It is included but not yet executed. Do not consider the database security validated until these and additional reviewed tests pass.
+## Project boundaries
 
-## Offline and preview
+- Next.js App Router and strict TypeScript under `src/`. The server checks Supabase Auth and current database membership on protected requests.
+- SQL in `supabase/migrations/` owns enrollment, assignment access and history. Apply in order and keep all previously applied migrations unchanged.
+- `src/lib/admin/provision.ts` limits the secret key to creating an Auth identity. Authorization, enrollment, audit and recovery destinations use caller-scoped RPCs.
+- Official assets are in `public/brand/`. The current workbook JSON is public instructional practice. The offline worker caches only the public fallback. No private sync, mastery grades or Change awards are enabled.
+- The original PRD, workbook and master prompt are retained in `docs/`. Earlier release notes describe their historical builds. Follow the v0.4.2 instructions for this release.
 
-The production-mode service worker currently provides only a public offline fallback page. It never caches authenticated pages or responses. The Dexie outbox file is a schema stub, not functioning sync. Practice needs an online server and the app must not claim unsent work is saved. The standalone `preview/grade1-preview.html` can be opened directly in a browser without installing dependencies; it is a separate instructional UI preview using the same public practice data and a workbook-inspired pretend shop. It does not authenticate, persist personal information, assign grades or award Change. No real learning record is created.
-
-## Project layout
-
-- `src/app/`: Next.js student, adult, login, workspace, practice and settings routes.
-- `src/components/`: presentation components and central brand adapter.
-- `src/lib/`: server-only identity/Supabase adapters, theme definitions, planned offline data contract.
-- `supabase/migrations/`: initial tenant/membership/enrollment schema, deny-by-default policies, practice items, scoped response/summary RPCs.
-- `public/content/`: public versioned instructional practice (not secure assessment content).
-- `public/brand/`: temporary logo, mascot, icons and asset registry.
-- `docs/`: supplied specifications, architecture, traceability and test status.
-- `tests/` and `scripts/`: local verification and seed tooling.
-
-## Branding patch later
-
-The current logo and mascot are explicitly temporary. Replace the files or update `public/brand/manifest.json`, and regenerate the PWA icons. Theme presets live in `src/lib/theme/palette.mjs`; corresponding CSS tokens live in `src/app/globals.css`. Do not change domain data or permission policies when swapping assets. See `docs/BRANDING.md`.
-
-## Deployment gate
-
-Use separate Supabase projects for development/staging/production and isolate Vercel preview credentials. Do not point preview deployments to production. Use a reviewed Git workflow and lockfile, apply migrations first to a disposable database, and validate RLS and RPC grants independently. Before any external pilot: complete account provisioning/recovery/MFA and authorization review, student privacy and legal review, accessibility and browser testing, content review, rate limits, retention, audit/incident/backup workflows and load testing. Vercel deployment remains intentionally unperformed.
+Do not use real learner data until the operational, security, privacy, accessibility and educator review gates are met.

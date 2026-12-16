@@ -1,3 +1,5 @@
+import {redirect} from 'next/navigation';
+import {dashboard,isAdmin} from '@/lib/auth/workspaces.mjs';
 import Link from 'next/link';
 import {learningUrl} from '@/lib/learning/types';
 import {requireMembership} from '@/lib/auth/context';
@@ -50,6 +52,7 @@ function recommendationClass(row: {activities: number; correct_activities: numbe
 export default async function Adult({searchParams}: {searchParams: Promise<{membership?: string}>}) {
   const {membership} = await searchParams;
   const {client, user, m} = await requireMembership(membership, 'adult');
+  if (isAdmin(m.role)) redirect(dashboard(m));
   const p = await preferences(client, user.id, m.tenant_id, 'adult');
 
   const teacher = m.role === 'teacher';
@@ -68,7 +71,7 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
   const familyRoster = (parentRosterResult?.data ?? []) as ParentRow[];
 
   return (
-    <Shell kind="adult" p={p} membership={m.id}>
+    <Shell kind="adult" p={p} membership={m}>
       <div className="section-banner branded-panel">
         <div>
           <p className="eyebrow">{m.role.replaceAll('_', ' ')}</p>
@@ -78,7 +81,6 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
         <Brand mascot width={250} height={200} className="workspace-mascot" />
       </div>
 
-      {['platform_admin','district_admin','school_admin'].includes(m.role)&&<section className="panel"><h2>Administrative management</h2><p>Manage authorized organizations, memberships and guardian access. Multi-factor authentication is required.</p><Link className="button" href={`/admin?membership=${m.id}`}>Open administration</Link></section>}
       {(teacher || parent) && <section className="panel"><h2>{teacher?'Teaching tools':'Your children’s assignments'}</h2><div className="actions">{teacher?<><Link className="button" href={learningUrl(m.id,{view:'create'})}>+ Create assignment</Link><Link className="button secondary" href={learningUrl(m.id,{view:'students'})}>My students</Link><Link className="button secondary" href={learningUrl(m.id)}>Assignments</Link><Link className="button secondary" href={learningUrl(m.id,{view:'review'})}>Review work</Link><Link className="button secondary" href={learningUrl(m.id,{view:'library'})}>Activity library</Link></>:<Link className="button" href={learningUrl(m.id)}>View child assignments and feedback</Link>}</div></section>}
       {teacher && (
         <>
@@ -281,11 +283,11 @@ export default async function Adult({searchParams}: {searchParams: Promise<{memb
       )}
 
       {!teacher && !parent && !['platform_admin','district_admin','school_admin'].includes(m.role) && (
-        <p className="notice">This role is recognized, but a specialized v0.2 dashboard has not been enabled yet.</p>
+        <p className="notice">This role is recognized, but a specialized dashboard has not been enabled yet.</p>
       )}
 
       <p className="notice">
-        V0.3 adds online Grade 1 assignments, submission review and feedback. Reports, messaging and full intervention workflows remain planned.
+        Synthetic staging only. Practice results show participation and correctness.
       </p>
     </Shell>
   );

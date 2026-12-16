@@ -13,8 +13,8 @@ test('every application data table has matching accessible headers and narrow-sc
       count++;
       assert.match(table,/className="responsive-table" role="table"/);
       assert.match(table,/<thead role="rowgroup">/);
-      const headers=[...table.matchAll(/<th scope="col" role="columnheader">([^<]+)<\/th>/g)].map(x=>x[1]);
-      const labels=[...table.matchAll(/<span className="cell-label" aria-hidden="true">([^<]+)<\/span>/g)].map(x=>x[1]);
+      const headers=[...table.matchAll(/<th scope="col" role="columnheader">([^<]+)<\/th>/g)].map(x=>x[1].trim());
+      const labels=[...table.matchAll(/<span className="cell-label" aria-hidden="true">([^<]+)<\/span>/g)].map(x=>x[1].trim());
       assert.ok(headers.length>0,path);
       assert.deepEqual(labels,headers,path);
       assert.equal((table.match(/<td role="cell">/g)||[]).length,headers.length,path);
@@ -41,8 +41,10 @@ test('workspace navigation is one disclosure with accessible state and existing 
   assert.match(menu,/event.target.closest\('a'\)/);
 });
 test('administrator destructive actions retain required confirmation and form fields',()=>{
-  const page=read('src/app/admin/page.tsx'),form=read('src/components/admin-forms.tsx');
-  assert.match(page,/operation="active"[^>]*confirmation=\{x.active\?'Confirm deactivation':'Confirm reactivation'\}/);
-  assert.match(page,/operation="guardian" label="Revoke" confirmation="Confirm revocation"/);
+  const page=read('src/app/admin/page.tsx'),form=read('src/components/admin-fields.tsx');
+  assert.match(page,/operation="active"[^>]*confirmation=\{x\.active\s*\?\s*'Confirm deactivation'\s*:\s*'Confirm reactivation'\}/);
+  assert.match(page,/operation="guardian"\s+label="Revoke"\s+confirmation="Confirm revocation"/);
+  assert.match(form,/showModal\(\)/);
+  assert.match(form,/onClose=\{.*focus\(\)/);
   assert.match(form,/type="checkbox" name="confirmed" required/);
 });

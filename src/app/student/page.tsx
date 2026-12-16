@@ -24,7 +24,7 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
   if (snapshotResult.error) throw Error('Cannot load student snapshot');
   const snapshot = (snapshotResult.data?.[0] ?? {
     display_name: 'Money Explorer',
-    grade: 1,
+    grade: 0,
     activities: 0,
     correct_activities: 0,
     learning_goal: null,
@@ -36,12 +36,13 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
   const percent = Math.min(100, Math.round(((snapshot.correct_activities || 0) / items.length) * 100));
 
   return (
-    <Shell kind="student" p={p} membership={m.id}>
+    <Shell kind="student" p={p} membership={m}>
       <div className="student-welcome branded-panel">
         <div>
           <p className="eyebrow">YOUR ADVENTURE</p>
           <h1>Hey {snapshot.display_name}!</h1>
           <p className="lead">Ready to explore earning, saving, spending and sharing?</p>
+          {progress ? <>
           <p>
             You have discovered <strong>{progress?.activities ?? 0}</strong> of <strong>{items.length}</strong>{' '}
             Grade 1 activities and solved <strong>{snapshot.correct_activities}</strong> correctly at least once.
@@ -54,6 +55,7 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
             <progress max={items.length} value={snapshot.correct_activities} />
             <p className="fine">Goal: {snapshot.learning_goal ?? 'Keep practicing one step at a time.'}</p>
           </div>
+          </> : <p className="notice">{snapshot.grade ? `Grade ${snapshot.grade} adventures are coming soon. The current Money Map is for Grade 1.` : 'Ask your teacher to check your enrollment.'}</p>}
           <div className="actions">
             {progress && <Link className="button" href={`/student/practice?membership=${m.id}`}>
               Start exploring →
@@ -106,8 +108,7 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
       )}
 
       <p className="notice">
-        V0.3 foundation: branded student experience enabled. Change rewards, full missions and avatar shop are
-        still planned for later versions.
+        For practice only. You can try each activity again.
       </p>
     </Shell>
   );

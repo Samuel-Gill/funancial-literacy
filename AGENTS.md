@@ -6,3 +6,11 @@ Read `docs/master-prompt.md` (48 sections), `docs/product-requirements.docx`, an
 - Use shared theme tokens, flexible grids and min-width:0 where flex/grid items must shrink. Preserve complete labels and 44px or larger primary touch targets.
 - Every data table must use the responsive-table/table-scroll pattern, with scoped headers, labeled cells and accessible table semantics. At narrow container widths show stacked records, including complete action controls. Keep destructive confirmations and their authorization intact.
 - Run `npm test` and the typecheck/build for each UI change. For new or changed screens, test real authenticated workflows on mobile Safari and Android Chrome plus desktop; the optional synthetic Chromium layout script is supplemental, not a substitute for those tests.
+
+## Account lifecycle and verification in v0.4.2
+
+Read docs/OPERATIONS_v0.4.2.md and docs/QA_v0.4.2.md when changing authentication or administration. Maintain independent checks in server actions and database RPCs. Always derive the actor from Auth and the selected membership from current active access. The remembered workspace is navigation state only. Keep the secret client isolated to Auth creation. Do not expose, log or persist passwords, codes, staging proofs or secrets in application records. Keep access decisions out of editable user metadata. Do not attach a global identity by matching an email.
+
+Corrections must preserve the membership, current enrollment identity and all prior evidence. Use a revision check, an audit reason and transactional history. Keep transfers separate and never silently move assignments. Keep MFA required by default. Only a trusted operator on a private synthetic project may authorize a short database window with a matching server configuration.
+
+Use Node 22 and npm ci. Test against an isolated local database, including a direct caller without the staging proof. Run the authenticated browser scenario and the separate required-MFA case when provisioning or workspace behavior changes. Include all new files when staging a release. Check and apply the actual binary-capable staged patch to a second copy, compare trees and rerun checks.

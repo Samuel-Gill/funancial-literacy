@@ -1,79 +1,45 @@
-import Link from 'next/link';
-import {context} from '@/lib/auth/context';
-import {signOut} from '../login/actions';
-import {Brand} from '@/components/brand';
+import { redirect } from 'next/navigation';
+import { context, preferred } from '@/lib/auth/context';
+import { labels, workspaceName } from '@/lib/auth/workspaces.mjs';
+import { selectWorkspace, signOut } from '../login/actions';
+import { Brand } from '@/components/brand';
 
 export const dynamic = 'force-dynamic';
-
-const workspaceCopy: Record<string, {title: string; note: string; cta: string}> = {
-  student: {
-    title: 'Student adventure',
-    note: 'Launch the Money Map, continue practice and personalize the learning experience.',
-    cta: 'Open adventure',
-  },
-  teacher: {
-    title: 'Teacher workspace',
-    note: 'See class practice summaries, teaching prompts and recommended next steps.',
-    cta: 'Open teacher portal',
-  },
-  parent: {
-    title: 'Family workspace',
-    note: 'Follow your linked learner and try simple financial literacy activities at home.',
-    cta: 'Open parent portal',
-  },
-};
-
-export default async function Workspace() {
-  const {memberships} = await context();
-
+export default async function Workspace({ searchParams }: { searchParams: Promise<{ switch?: string }> }) {
+  const { memberships } = await context();
+  const next = await preferred(memberships);
+  if (next !== '/workspace' && (memberships.length === 1 || (await searchParams).switch !== '1'))
+    redirect(next);
   return (
     <main id="main" className="adult" data-theme="professional">
       <header className="topbar">
         <div className="brand">
-          <Brand width={56} height={56} priority />
+          <Brand width={54} height={54} />
           Funancial Literacy
         </div>
-        <div className="actions">
-          <Link className="button secondary" href="/">
-            Home
-          </Link>
-          <form action={signOut}>
-            <button className="secondary">Sign out</button>
-          </form>
-        </div>
+        <form action={signOut}>
+          <button className="secondary">Sign out</button>
+        </form>
       </header>
       <section className="content">
-        <div className="section-banner">
-          <div>
-            <p className="eyebrow">ACCOUNT ACCESS</p>
-            <h1>Choose a workspace</h1>
-            <p className="lead">Only your current assigned memberships are shown.</p>
-          </div>
-          <Brand mascot width={260} height={210} className="workspace-mascot" />
-        </div>
-
-        <div className="tiles workspace-cards">
-          {memberships.map((m) => {
-            const copy = workspaceCopy[m.role] ?? {
-              title: 'Professional workspace',
-              note: 'Role-specific management tools will appear here as the platform expands.',
-              cta: 'Open workspace',
-            };
-            return (
-              <article key={m.id}>
-                <p className="eyebrow">{m.role.replaceAll('_', ' ')}</p>
-                <h2>{copy.title}</h2>
-                <p>{m.tenants?.name ?? 'Assigned organization'}</p>
-                <p className="fine">{copy.note}</p>
-                <Link className="button" href={`/${m.role === 'student' ? 'student' : ['platform_admin','district_admin','school_admin'].includes(m.role) ? 'admin' : 'adult'}?membership=${m.id}`}>
-                  {copy.cta}
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-
-        {!memberships.length && <p className="notice">No active access has been assigned. Contact your administrator.</p>}
+        <h1>{memberships.length ? 'Choose a workspace' : 'Access pending'}</h1>
+        {memberships.length ? (
+          <>
+            <p>We’ll remember your choice on this browser while you have access.</p>
+            <form action={selectWorkspace} className="tiles">
+              {memberships.map((m) => (
+                <button className="workspace-choice secondary" key={m.id} name="membership" value={m.id}>
+                  <strong>{labels[m.role]}</strong>
+                  <span>{workspaceName(m)}</span>
+                </button>
+              ))}
+            </form>
+          </>
+        ) : (
+          <p className="notice">
+            No active workspace is assigned. Contact your administrator to check your access.
+          </p>
+        )}
       </section>
     </main>
   );

@@ -13,6 +13,7 @@ parts=[]
 for f in (root/'src').rglob('*.tsx'):
  for m in re.finditer(r'<div className="table-scroll" role="region" aria-label="([^"]+)" tabIndex=\{0\}>\s*<table.*?</table>',f.read_text(),re.S):
   title=m.group(1); heads=re.findall(r'<th scope="col" role="columnheader">([^<]+)</th>',m.group())
+  heads=[h.strip() for h in heads]
   th=''.join(f'<th scope="col" role="columnheader">{escape(h)}</th>' for h in heads)
   cells=''.join(f'<td role="cell"><span class="cell-label" aria-hidden="true">{escape(h)}</span><div class="cell-value">{values.get(h,escape(h))}</div></td>' for h in heads)
   parts.append(f'<section class="panel"><h2>{escape(title)}</h2><div class="table-scroll" role="region" aria-label="{escape(title)}" tabindex="0"><table class="responsive-table" role="table"><thead role="rowgroup"><tr role="row">{th}</tr></thead><tbody role="rowgroup"><tr role="row">{cells}</tr></tbody></table></div></section>')

@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import {Brand} from '@/components/brand';
-import {signIn} from './actions';
+import { Brand } from '@/components/brand';
+import { signIn } from './actions';
 
-export default async function Login({searchParams}: {searchParams: Promise<{state?: string}>}) {
-  const {state} = await searchParams;
+export default async function Login({ searchParams }: { searchParams: Promise<{ state?: string }> }) {
+  const { state } = await searchParams;
 
   return (
     <main id="main" className="login" data-theme="professional">
@@ -16,8 +16,12 @@ export default async function Login({searchParams}: {searchParams: Promise<{stat
           </span>
         </Link>
         <h1>Welcome back</h1>
-        <p>Sign in with your provisioned development account.</p>
-        {state === 'setup' ? (
+        <p>Sign in with your school or family account.</p>
+        {state === 'activated' ? (
+          <p role="status" className="notice">
+            Password set. You can sign in now.
+          </p>
+        ) : state === 'setup' ? (
           <p role="alert" className="notice">
             Supabase is not configured. Follow the README first.
           </p>
@@ -28,8 +32,15 @@ export default async function Login({searchParams}: {searchParams: Promise<{stat
         ) : null}
         <form action={signIn}>
           <label>
-            Email
-            <input name="email" type="email" autoComplete="username" required maxLength={254} />
+            Email or student username
+            <input
+              name="email"
+              type="text"
+              autoCapitalize="none"
+              autoComplete="username"
+              required
+              maxLength={254}
+            />
           </label>
           <label>
             Password
@@ -38,7 +49,9 @@ export default async function Login({searchParams}: {searchParams: Promise<{stat
           <button type="submit">Sign in</button>
         </form>
         <p className="fine">
-          Student-friendly QR, username and district sign-in are not enabled yet. Local synthetic accounts only.
+          <Link href="/login/activate">Activate account or use a recovery code</Link>
+          <br />
+          Ask your administrator for a code. Synthetic staging only.
         </p>
       </section>
     </main>

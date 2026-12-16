@@ -21,7 +21,7 @@ export default function Home() {
 
       <section className="hero hero-home">
         <div>
-          <p className="eyebrow">GRADES 1–5 · V0.2 FOUNDATION</p>
+          <p className="eyebrow">GRADE 1 PRACTICE · V0.4.2</p>
           <h1>Make it Make Cents!</h1>
           <p className="lead">
             A financial literacy world where children learn through adventures, while teachers and families
@@ -35,7 +35,7 @@ export default function Home() {
               Sign in to your account
             </Link>
           </div>
-          <p className="fine">Brand-integrated development build • Synthetic accounts only</p>
+          <p className="fine">Private staging • Synthetic accounts only</p>
         </div>
 
         <div className="hero-art branded-panel">
@@ -51,7 +51,7 @@ export default function Home() {
           <span className="tile-icon">🎒</span>
           <h2>Student adventure world</h2>
           <p>
-            Playful, age-appropriate learning with money missions, practice activities and a bright visual
+            Playful, age-appropriate learning with money activities and a bright visual
             identity powered by Numero.
           </p>
         </article>
