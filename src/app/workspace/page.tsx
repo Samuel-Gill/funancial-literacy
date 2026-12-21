@@ -8,7 +8,10 @@ export const dynamic = 'force-dynamic';
 export default async function Workspace({ searchParams }: { searchParams: Promise<{ switch?: string }> }) {
   const { memberships } = await context();
   const next = await preferred(memberships);
-  if (next !== '/workspace' && (memberships.length === 1 || (await searchParams).switch !== '1'))
+  const parents = memberships.filter(m => m.role === 'parent');
+  const choices = memberships.filter(m => m.role !== 'parent');
+  if (parents.length) choices.push(parents[0]);
+  if (next !== '/workspace' && (choices.length === 1 || (await searchParams).switch !== '1'))
     redirect(next);
   return (
     <main id="main" className="adult" data-theme="professional">
@@ -27,10 +30,10 @@ export default async function Workspace({ searchParams }: { searchParams: Promis
           <>
             <p>We’ll remember your choice on this browser while you have access.</p>
             <form action={selectWorkspace} className="tiles">
-              {memberships.map((m) => (
+              {choices.map((m) => (
                 <button className="workspace-choice secondary" key={m.id} name="membership" value={m.id}>
                   <strong>{labels[m.role]}</strong>
-                  <span>{workspaceName(m)}</span>
+                  <span>{m.role === 'parent' ? `My family · ${parents.length} school membership${parents.length === 1 ? '' : 's'}` : workspaceName(m)}</span>
                 </button>
               ))}
             </form>

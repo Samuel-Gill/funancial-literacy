@@ -1,0 +1,7 @@
+.family-school { margin-block: 1.25rem; min-width: 0; }
+.family-children { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.family-assignment { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-block: 1rem; }
+.family-assignment > div { flex: 1 1 16rem; min-width: 0; }
+.family-school :is(h2,h3,h4,p,a), .family-feedback { overflow-wrap: anywhere; }
+.family-feedback { white-space: pre-wrap; }
+.family-assignment .button { white-space: normal; text-align: center; max-width: 100%; }

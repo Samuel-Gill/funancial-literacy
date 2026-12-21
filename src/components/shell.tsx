@@ -12,11 +12,13 @@ export function Shell({
   p,
   membership,
   children,
+  family = false,
 }: {
   kind: 'student' | 'adult';
   p: Preferences;
   membership: Membership;
   children: React.ReactNode;
+  family?: boolean;
 }) {
   return (
     <main
@@ -37,7 +39,7 @@ export function Shell({
         </Link>
         <div className="identity">
           <strong>{labels[membership.role]}</strong>
-          <span>{workspaceName(membership)}</span>
+          <span>{family ? 'My family · All authorized schools' : workspaceName(membership)}</span>
         </div>
         <WorkspaceMenu>
           <Link href={dashboard(membership)}>Dashboard</Link>

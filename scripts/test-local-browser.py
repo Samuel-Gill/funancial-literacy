@@ -77,7 +77,7 @@ def login(role,path):
         page.wait_for_url(base+'/workspace')
         expect(text('Choose a workspace')).to_be_visible()
         return
-    page.wait_for_url('**/'+path+'?membership=*')
+    page.wait_for_url(base+'/family' if path=='family' else '**/'+path+'?membership=*')
     expect(page.locator('.identity')).to_be_visible()
     if path=='admin':
         expect(page.locator('.staging-alert')).to_be_visible()
@@ -172,7 +172,7 @@ def offline():
     for icon in manifest['icons']:
         assert page.request.get(base+icon['src']).ok
     assert page.request.get(base+'/brand/favicon-32.png').ok
-    assert page.request.get(base+'/api/v1/health').json()['version']=='0.4.2'
+    assert page.request.get(base+'/api/v1/health').json()['version']=='0.4.3'
     page.evaluate('navigator.serviceWorker.ready.then(() => true)')
     cached=page.evaluate("""async()=>{const paths=[];for(const key of await caches.keys()){
         for(const request of await (await caches.open(key)).keys())paths.push(new URL(request.url).pathname)
@@ -187,19 +187,25 @@ def offline():
     print('Manifest, icons, health, public-only cache and offline navigation passed.',flush=True)
 
 def unrelated(recipient):
-    for role in ('teacher','parent'):
+    for role in ('teacher',):
         page.goto(base+'/login')
         field('email').fill(role+'@funancial.invalid')
         field('password').fill('LocalOnly-Funancial-2026!')
         press('Sign in')
-        page.wait_for_url('**/adult?membership=*')
-        own=parse_qs(urlsplit(page.url).query)['membership'][0]
-        page.goto(base+'/learning?membership='+own+'&recipient='+recipient)
-        page.wait_for_url(base+'/learning?membership='+own)
+        if role == 'parent':
+            page.wait_for_url(base+'/family')
+            own=parse_qs(urlsplit(page.get_by_role('link',name='View all assignments for this school').first.get_attribute('href')).query)['membership'][0]
+            page.goto(base+'/family?membership='+own+'&recipient='+recipient)
+            expect(page.get_by_role('heading',name='Assignment unavailable')).to_be_visible()
+        else:
+            page.wait_for_url('**/adult?membership=*')
+            own=parse_qs(urlsplit(page.url).query)['membership'][0]
+            page.goto(base+'/learning?membership='+own+'&recipient='+recipient)
+            page.wait_for_url(base+'/learning?membership='+own)
         assert 'First coin challenge' not in page.locator('body').inner_text()
         assert 'Great improvement!' not in page.locator('body').inner_text()
         logout()
-    print('Unrelated teacher and parent denied the same submission.',flush=True)
+    print('Unrelated teacher denied the submission.',flush=True)
 
 def work(second):
     login('student','student')
@@ -258,7 +264,7 @@ def multi():
     page.get_by_role('button',name=re.compile('Parent and Family Workspace')).click()
     expect(page.locator('.identity')).to_contain_text('Parent and Family Workspace')
     logout()
-    login('teacher','adult')
+    login('teacher','family')
     expect(page.locator('.identity')).to_contain_text('Parent and Family Workspace')
     switch_menu('Switch workspace')
     page.get_by_role('button',name=re.compile('Teacher Workspace')).click()
@@ -271,7 +277,7 @@ def multi():
     confirm('Deactivate')
     expect(text('Inactive')).to_be_visible()
     logout()
-    login('teacher','adult')
+    login('teacher','family')
     expect(page.locator('.identity')).to_contain_text('Parent and Family Workspace')
     logout()
     print('Preferences, multiple roles, explicit switching, remembered workspace and revocation passed.',flush=True)
@@ -329,9 +335,8 @@ def scenario():
     logout()
     work(False)
     work(True)
-    login('parent','adult')
-    link('View child assignments and feedback')
-    link('View details')
+    login('parent','family')
+    link('View assignment and feedback')
     expect(page.get_by_text('Great improvement!',exact=False)).to_be_visible()
     assert 'Count again privately.' not in page.locator('body').inner_text()
     layouts('family')

@@ -5,3 +5,4 @@ node_modules/
 *.tsbuildinfo
 supabase/.temp/
 coverage/
+.family-ui-test.log

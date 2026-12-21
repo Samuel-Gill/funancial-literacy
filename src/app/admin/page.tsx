@@ -562,7 +562,14 @@ async function Profile({ page, x }: { page: Page; x: Person }) {
   const { c, offset } = page;
   const membership = c.m.id,
     student = x.role === 'student';
-  const history = await directory(c, 'audit', { target: x.id, offset });
+  const [history, familyLinks, matching] = await Promise.all([
+    directory(c, 'audit', { target: x.id, offset }),
+    x.role === 'parent' ? directory(c, 'guardians', { target: x.id }) : Promise.resolve([]),
+    x.role === 'parent' && x.email ? directory(c, 'users', { q: x.email }) : Promise.resolve([]),
+  ]);
+  // Display only rows already authorized by the existing directory RPC.
+  // An email match is a navigation aid, never permission to grant or link an identity.
+  const visibleMemberships = matching.slice(0, pageSize).filter(row => row.email?.toLowerCase() === x.email?.toLowerCase());
   const version = (
     <>
       <input type="hidden" name="target" value={x.id} />
@@ -623,6 +630,20 @@ async function Profile({ page, x }: { page: Page; x: Person }) {
           )}
         </details>
       </section>
+      {x.role === 'parent' && <section className="panel">
+        <h2>School memberships and linked children</h2>
+        <p>This profile belongs to {x.school_name}. Granting another membership adds access; it does not move or remove this membership.</p>
+        <h3>Visible memberships for this email</h3>
+        <p className="fine">Only memberships within your administrative scope are shown. Each school approves guardian links separately.</p>
+        {!visibleMemberships.length && <p>No matching memberships were returned on this directory page.</p>}
+        <ul>{visibleMemberships.map(row => <li key={row.id}><Link href={adminUrl(membership, 'detail', { target: row.id })}>{row.school_name || row.organization_name} · {roleNames[row.role] || row.role} · {row.active ? 'Active' : 'Inactive'}</Link></li>)}</ul>
+        {matching.length > pageSize && <p>More matches exist. Search this email in Users to review the remaining results.</p>}
+        <h3>Children linked to this school membership</h3>
+        {!familyLinks.length && <p>No guardian relationships have been recorded for this membership.</p>}
+        <ul>{familyLinks.slice(0, pageSize).map(link => <li key={link.student_membership_id}><Link href={adminUrl(membership, 'detail', { target: link.student_membership_id })}>{link.student}</Link> · {link.organization_name} · {link.authorized ? 'Authorized' : 'Revoked'}</li>)}</ul>
+        {familyLinks.length > pageSize && <p>Showing the first 25 relationships. Open the full list for more.</p>}
+        <Link className="button secondary" href={adminUrl(membership, 'guardians', { target: x.id })}>Manage all guardian relationships</Link>
+      </section>}
       {x.self ? (
         <p className="notice">Another authorized administrator must manage your memberships.</p>
       ) : (

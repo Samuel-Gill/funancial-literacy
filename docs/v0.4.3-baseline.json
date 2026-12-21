@@ -1,0 +1,7 @@
+{
+  "release": "0.4.3",
+  "reference_upload": "funancial-literacy(1).zip",
+  "reference_sha256": "bdbf8bf267d2017afb37d940c7043f1d39481d76d7e19addb062cc692fe47789",
+  "sanitized_baseline_commit": "0b73afffc4e0845a3c5924d63ee146084291ec37",
+  "note": "The complete original upload contains local environment and generated/private files. This hash identifies the upload; extracted patch baseline excludes those files. The original upload remains the source of truth for this patch series."
+}

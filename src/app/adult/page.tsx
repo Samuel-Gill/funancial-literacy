@@ -52,11 +52,11 @@ function recommendationClass(row: {activities: number; correct_activities: numbe
 export default async function Adult({searchParams}: {searchParams: Promise<{membership?: string}>}) {
   const {membership} = await searchParams;
   const {client, user, m} = await requireMembership(membership, 'adult');
-  if (isAdmin(m.role)) redirect(dashboard(m));
+  const parent = m.role === 'parent';
+  if (isAdmin(m.role) || parent) redirect(dashboard(m));
   const p = await preferences(client, user.id, m.tenant_id, 'adult');
 
   const teacher = m.role === 'teacher';
-  const parent = m.role === 'parent';
 
   const teacherRosterResult = teacher ? await client.rpc('teacher_roster_summary', {p_membership: m.id}) : null;
   const teacherSkillResult = teacher ? await client.rpc('teacher_skill_summary', {p_membership: m.id}) : null;
