@@ -3,7 +3,8 @@ import {preferences} from '@/lib/theme/preferences';
 import {Shell} from '@/components/shell';
 import {Brand} from '@/components/brand';
 import Link from 'next/link';
-import items from '../../../public/content/grade1-practice-v1.json';
+import items from '@/content/grade1-practice-v1.json';
+import lessonContent from '@/content/grade1-lessons-v1.json';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,7 +58,7 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
           </div>
           </> : <p className="notice">{snapshot.grade ? `Grade ${snapshot.grade} adventures are coming soon. The current Money Map is for Grade 1.` : 'Ask your teacher to check your enrollment.'}</p>}
           <div className="actions">
-            {progress && <Link className="button" href={`/student/practice?membership=${m.id}`}>
+            {progress && <Link className="button" href={`/student/lesson?membership=${m.id}&lesson=${lessonContent.lessons[0].id}`}>
               Start exploring →
             </Link>}
             <Link className="button secondary" href={`/settings?membership=${m.id}`}>
@@ -90,15 +91,17 @@ export default async function Student({searchParams}: {searchParams: Promise<{me
       <h2>Money Map</h2>
       {progress ? (
         <div className="map">
-          {items.map((x, i) => (
-            <article key={x.id} className="map-stop">
+          {lessonContent.lessons.map((lesson, i) => (
+            <article key={lesson.id} className="map-stop lesson-stop">
               <span className="stop-number" aria-hidden="true">
-                {i + 1}
+                {lesson.badge || i + 1}
               </span>
-              <h3>{x.title}</h3>
-              <p className="fine">Workbook page {x.page} · {x.skill}</p>
-              <Link className="button" href={`/student/practice?membership=${m.id}&item=${x.id}`}>
-                Play
+              <p className="eyebrow">Stop {i + 1} · pages {lesson.pages}</p>
+              <h3>{lesson.title}</h3>
+              <p>{lesson.focus}</p>
+              <p className="fine">{lesson.activity_ids.length} activities</p>
+              <Link className="button" href={`/student/lesson?membership=${m.id}&lesson=${lesson.id}`}>
+                Open lesson
               </Link>
             </article>
           ))}

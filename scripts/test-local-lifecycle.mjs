@@ -216,8 +216,8 @@ assert.equal(entry.previous_values.grade, 5);
 assert.equal(entry.new_values.grade, 1);
 assert.equal(entry.actor, 'You');
 assert.equal((await rpc(guardian.client, 'parent_child_summary', g))[0].grade, 1);
-const items = JSON.parse(readFileSync(new URL('../public/content/grade1-practice-v1.json', import.meta.url)));
-assert.equal(items.length, 17);
+const items = JSON.parse(readFileSync(new URL('../src/content/grade1-practice-v1.json', import.meta.url)));
+assert.equal(items.length, 42);
 for (const item of items) {
   assert.equal(
     await rpc(learner.client, 'record_practice', {
@@ -406,5 +406,5 @@ assert.ok(await rpc(a, 'admin_finish_account', { ...actor, p_id: stalled.p_id })
 const assigned = ok(await root.from('memberships').select('id').eq('user_id', stalledUid));
 assert.equal(assigned.length, 1);
 console.log(
-  'Local lifecycle, grade correction, concurrency, all 17 activities, transfer, isolation, and policy checks passed.',
+  'Local lifecycle, grade correction, concurrency, all 42 activities, transfer, isolation, and policy checks passed.',
 );

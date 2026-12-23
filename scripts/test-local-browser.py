@@ -153,18 +153,29 @@ def assign():
     press('Assign 2 activities')
     expect(text('Assignment saved.')).to_be_visible()
 def practice():
-    items=json.loads(Path('public/content/grade1-practice-v1.json').read_text())
-    assert len(items)==17
-    link('Start exploring →')
-    for n,item in enumerate(items):
-        expect(page.locator('article.practice h1')).to_have_text(item['title'])
-        page.get_by_role('radio',name=item['answer'],exact=True).check()
-        press('Check my answer')
-        expect(text('Great thinking!')).to_be_visible()
-        link('Next adventure' if n<16 else 'Back to Money Map')
-    expect(page.locator('.map-stop')).to_have_count(17)
+    items=json.loads(Path('src/content/grade1-practice-v1.json').read_text())
+    lessons=json.loads(Path('src/content/grade1-lessons-v1.json').read_text())['lessons']
+    assert len(items)==42 and sum(len(x['activity_ids']) for x in lessons)==42
+    membership=parse_qs(urlsplit(page.url).query)['membership'][0]
+    for lesson in lessons:
+        for item_id in lesson['activity_ids']:
+            item=next(x for x in items if x['id']==item_id)
+            page.goto(base+'/student/practice?membership='+membership+'&lesson='+lesson['id']+'&item='+item['id'])
+            expect(page.locator('article.practice h1')).to_have_text(item['title'])
+            interaction=item.get('interaction',{'type':'choice'})
+            if interaction['type']=='choice':
+                page.get_by_role('radio',name=item['answer'],exact=True).check()
+            elif interaction['type']=='number':
+                field('answer').fill(item['answer'])
+            else:
+                for token in range(int(item['answer'])):
+                    page.get_by_label(interaction['token_label']+' '+str(token+1),exact=True).check()
+            press('Check my answer')
+            expect(text('Great thinking!')).to_be_visible()
+    page.goto(base+'/student?membership='+membership)
+    expect(page.locator('.map-stop')).to_have_count(5)
     expect(page.locator('.progress-row strong')).to_have_text('100%')
-    print('All 17 Money Map activities saved through the browser.',flush=True)
+    print('All 42 activities in five workbook lessons saved through the browser.',flush=True)
 
 def offline():
     manifest=page.request.get(base+'/manifest.webmanifest').json()
@@ -172,7 +183,7 @@ def offline():
     for icon in manifest['icons']:
         assert page.request.get(base+icon['src']).ok
     assert page.request.get(base+'/brand/favicon-32.png').ok
-    assert page.request.get(base+'/api/v1/health').json()['version']=='0.4.3'
+    assert page.request.get(base+'/api/v1/health').json()['version']=='0.5.0'
     page.evaluate('navigator.serviceWorker.ready.then(() => true)')
     cached=page.evaluate("""async()=>{const paths=[];for(const key of await caches.keys()){
         for(const request of await (await caches.open(key)).keys())paths.push(new URL(request.url).pathname)

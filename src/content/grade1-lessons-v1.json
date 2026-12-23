@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "grade": 1,
+  "title": "Money Adventure Lessons",
+  "workbook": "Funancial Literacy Grade 1 Workbook, pages 3\u201349",
+  "standardsNote": "Workbook alignment labels are supplied as printed and have not been independently verified.",
+  "lessons": [
+    {
+      "id": "meet-money",
+      "title": "Meet Money",
+      "badge": "\ud83e\ude99",
+      "pages": "3\u201313",
+      "focus": "Recognize money, count pennies, and solve small addition stories.",
+      "launch": "Numero found a little coin trail. Let\u2019s learn what money can do and how to count it carefully.",
+      "teach": [
+        "People use money to buy goods and services.",
+        "A penny is worth 1 cent. A group of ten pennies is ten cents.",
+        "Count one group at a time so you do not skip or count a coin twice."
+      ],
+      "model": {
+        "title": "Count a ten and some ones",
+        "text": "Ten pennies and three more pennies make thirteen cents. Count the ten first, then count three more: 10, 11, 12, 13."
+      },
+      "reflection": "What helped you keep track while you counted?",
+      "activity_ids": [
+        "money-purpose",
+        "coin-values",
+        "penny-parade",
+        "ten-frame",
+        "compare-pennies",
+        "number-path",
+        "ten-and-ones",
+        "add-pennies",
+        "spend-pennies",
+        "money-check"
+      ]
+    },
+    {
+      "id": "make-choices",
+      "title": "Make Choices",
+      "badge": "\ud83e\udded",
+      "pages": "14\u201319",
+      "focus": "Think about needs, wants, limited supplies, and kind choices.",
+      "launch": "Sometimes we cannot choose everything at once. Pause, think about what matters, and choose with care.",
+      "teach": [
+        "A need helps someone live or stay well. A want is something someone would like. Context matters.",
+        "When supplies are limited, people can take turns, share fairly, or ask for help.",
+        "A friend can choose differently. You can explain your own choice kindly."
+      ],
+      "model": {
+        "title": "A choice with five dollars",
+        "text": "A book costs $4 and a toy costs $5. With $5, Numero can choose either one. The two together cost $9, so both do not fit the budget."
+      },
+      "reflection": "How can you explain a money choice kindly?",
+      "activity_ids": [
+        "needs",
+        "writing-sort",
+        "five-dollars",
+        "fair-share",
+        "save-choice"
+      ]
+    },
+    {
+      "id": "earn-and-spend",
+      "title": "Earn and Spend",
+      "badge": "\ud83d\udecd\ufe0f",
+      "pages": "20\u201329",
+      "focus": "Explore work, businesses, money coming in, prices, and spending.",
+      "launch": "Visit Numero\u2019s pretend neighborhood. Workers and businesses offer useful goods and services.",
+      "teach": [
+        "People do different kinds of work and use skills to do it.",
+        "Money received is money coming in. Money spent is money going out.",
+        "Add prices to find a total. Subtract spending from the amount you had to find what remains."
+      ],
+      "model": {
+        "title": "Bookmark shop",
+        "text": "A shop sells bookmarks for $1 each. Selling three bookmarks brings in $3. Selling two more brings in $2, so $5 came in altogether."
+      },
+      "reflection": "What is one way to check a total or amount left?",
+      "activity_ids": [
+        "people-work",
+        "work-skills",
+        "community-shop",
+        "bookmark-sales",
+        "money-in-out",
+        "one-dollar-bills",
+        "price-detective",
+        "add-prices",
+        "money-left"
+      ]
+    },
+    {
+      "id": "save-and-share",
+      "title": "Save and Share",
+      "badge": "\ud83d\udc37",
+      "pages": "30\u201342",
+      "focus": "Set a small goal, learn about safe places to save, give, and borrow responsibly.",
+      "launch": "Numero has a goal for later. Small steps and thoughtful choices can help.",
+      "teach": [
+        "Saving keeps money for later. A goal can be reached one small step at a time.",
+        "Banks offer accounts where people can save. A trusted adult helps children learn about accounts.",
+        "Sharing useful items can help others. Borrowing means asking permission, caring for an item, and returning it as agreed."
+      ],
+      "model": {
+        "title": "A small savings step",
+        "text": "If the goal is $5 and $3 is saved, $2 more is needed. Saving one dollar at a time can reach the goal."
+      },
+      "reflection": "What is one safe, helpful next step for a goal?",
+      "activity_ids": [
+        "goal-path",
+        "small-goal",
+        "saving-story",
+        "money-plan",
+        "safe-place",
+        "bank",
+        "bank-help",
+        "share-useful",
+        "sharing-chart",
+        "borrow-first",
+        "borrow-return"
+      ]
+    },
+    {
+      "id": "play-the-shop",
+      "title": "Play the Shop",
+      "badge": "\ud83e\uddee",
+      "pages": "43\u201349",
+      "focus": "Use pretend money, make a purchase, and check where every dollar went.",
+      "launch": "Welcome to the class shop! The money is pretend. Plan before you spend, save, or share.",
+      "teach": [
+        "Look at an item\u2019s price and compare it with the money available.",
+        "After a purchase, subtract the price from the starting amount.",
+        "Check the whole plan: spent + saved + shared + cash left should equal the starting amount."
+      ],
+      "model": {
+        "title": "Check a ten-dollar plan",
+        "text": "Start with $10. Spend $4, save $2, and share $1. That uses $7, so $3 cash remains. Check: 4 + 2 + 1 + 3 = 10."
+      },
+      "reflection": "Which money skill would you like to practice next?",
+      "activity_ids": [
+        "safe-money",
+        "private-info",
+        "play-money",
+        "class-shop",
+        "shop-save-share",
+        "shop-check",
+        "final-count"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 **Make it Make Cents!** · Turning Challenges into Change!
 
-This is a private, synthetic staging release. A district administrator can create a school and classrooms, invite a school administrator, correct an enrollment and manage family access. Teachers assign the 17 Grade 1 practice activities. Grades 2–5 have enrollment support only. The learner’s Money Map, scoring, review and family visibility continue to use server-checked enrollment and relationship rules.
+This is a private, synthetic staging release. A district administrator can create a school and classrooms, invite a school administrator, correct an enrollment and manage family access. Teachers can assign 42 Grade 1 workbook-based activities organized into five interactive lesson paths. Grades 2–5 have enrollment support only. The learner’s Money Map, scoring, review and family visibility continue to use server-checked enrollment and relationship rules.
 
 ## Start with the release documents
 
@@ -47,7 +47,7 @@ Open **Student enrollments**, choose a learner and verify school, class and term
 - Next.js App Router and strict TypeScript under `src/`. The server checks Supabase Auth and current database membership on protected requests.
 - SQL in `supabase/migrations/` owns enrollment, assignment access and history. Apply in order and keep all previously applied migrations unchanged.
 - `src/lib/admin/provision.ts` limits the secret key to creating an Auth identity. Authorization, enrollment, audit and recovery destinations use caller-scoped RPCs.
-- Official assets are in `public/brand/`. The current workbook JSON is public instructional practice. The offline worker caches only the public fallback. No private sync, mastery grades or Change awards are enabled.
-- The original PRD, workbook and master prompt are retained in `docs/`. Earlier release notes describe their historical builds. Follow the v0.4.2 instructions for this release.
+- Official assets are in `public/brand/`. Workbook answer keys stay in server-imported source content. The offline worker caches only the public fallback. No private sync, mastery grades or Change awards are enabled.
+- Answer-bearing lesson and activity definitions live in `src/content/` and are imported by server components. The browser receives only the activity fields it needs. The original PRD, workbook and master prompt are retained in `docs/`. Earlier release notes describe their historical builds. Use `docs/RELEASE_v0.5.0.md` for this release and preserve the synthetic staging boundaries.
 
 Do not use real learner data until the operational, security, privacy, accessibility and educator review gates are met.

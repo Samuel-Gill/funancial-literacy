@@ -91,6 +91,6 @@ test('security definer functions have fixed paths and explicit revocations', () 
 test('release metadata and locked dependency versions agree', () => {
   const lock = JSON.parse(read('package-lock.json'));
   for (const version of [lock.version, lock.packages[''].version, JSON.parse(read('package.json')).version])
-    assert.equal(version, '0.4.3');
-  assert.ok(read('src/app/api/v1/health/route.ts').includes('0.4.3'));
+    assert.equal(version, '0.5.0');
+  assert.ok(read('src/app/api/v1/health/route.ts').includes('0.5.0'));
 });

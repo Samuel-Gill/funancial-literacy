@@ -1,0 +1,1063 @@
+[
+  {
+    "id": "money-purpose",
+    "version": 1,
+    "title": "What is money?",
+    "page": 3,
+    "standards": [
+      "17.3.K-2.A"
+    ],
+    "skill": "money-purpose",
+    "prompt": "Which can people use to pay at a shop?",
+    "choices": [
+      "Coins",
+      "Leaves",
+      "Rocks"
+    ],
+    "answer": "Coins",
+    "feedback": "Coins and bills are forms of money.",
+    "lesson_id": "meet-money"
+  },
+  {
+    "id": "penny-parade",
+    "version": 1,
+    "title": "Penny Parade",
+    "page": 5,
+    "standards": [
+      "CC.2.1.1.B.1"
+    ],
+    "skill": "count-pennies",
+    "prompt": "Count the pennies. How many cents?",
+    "choices": [
+      "3",
+      "5",
+      "8"
+    ],
+    "answer": "5",
+    "feedback": "Each penny is worth one cent.",
+    "coins": 5,
+    "lesson_id": "meet-money"
+  },
+  {
+    "id": "ten-frame",
+    "version": 1,
+    "title": "Ten-Penny Treasure",
+    "page": 7,
+    "standards": [
+      "CC.2.1.1.B.1"
+    ],
+    "skill": "count-pennies",
+    "prompt": "How many pennies fill this ten-frame?",
+    "choices": [
+      "6",
+      "9",
+      "10"
+    ],
+    "answer": "10",
+    "feedback": "Two rows of five make ten.",
+    "coins": 10,
+    "frame": true,
+    "lesson_id": "meet-money"
+  },
+  {
+    "id": "compare-pennies",
+    "version": 1,
+    "title": "Count and Compare",
+    "page": 8,
+    "standards": [
+      "CC.2.1.1.B.1"
+    ],
+    "skill": "compare-money",
+    "prompt": "Which group has more cents?",
+    "choices": [
+      "Group A: 4 pennies",
+      "Group B: 7 pennies"
+    ],
+    "answer": "Group B: 7 pennies",
+    "feedback": "Seven is more than four.",
+    "lesson_id": "meet-money"
+  },
+  {
+    "id": "add-pennies",
+    "version": 1,
+    "title": "Penny Addition",
+    "page": 11,
+    "standards": [
+      "CC.2.2.1.A.1"
+    ],
+    "skill": "add-money",
+    "prompt": "You have 3 pennies and get 2 more. How many cents now?",
+    "choices": [
+      "2",
+      "5",
+      "6"
+    ],
+    "answer": "5",
+    "feedback": "Three plus two makes five.",
+    "lesson_id": "meet-money"
+  },
+  {
+    "id": "spend-pennies",
+    "version": 1,
+    "title": "Penny Take-Away",
+    "page": 12,
+    "standards": [
+      "CC.2.2.1.A.1",
+      "17.3.K-2.C"
+    ],
+    "skill": "subtract-money",
+    "prompt": "You have 7 pennies and spend 2. How many are left?",
+    "choices": [
+      "5",
+      "7",
+      "9"
+    ],
+    "answer": "5",
+    "feedback": "Seven minus two leaves five.",
+    "lesson_id": "meet-money"
+  },
+  {
+    "id": "needs",
+    "version": 1,
+    "title": "Needs Help Us",
+    "page": 14,
+    "standards": [
+      "17.3.K-2.A"
+    ],
+    "skill": "needs-wants",
+    "prompt": "Which is something people need to stay well?",
+    "choices": [
+      "Extra toy",
+      "Clean water",
+      "Sticker"
+    ],
+    "answer": "Clean water",
+    "feedback": "Clean water helps people stay healthy.",
+    "lesson_id": "make-choices"
+  },
+  {
+    "id": "writing-sort",
+    "version": 1,
+    "title": "Need or Want Sort",
+    "page": 16,
+    "standards": [
+      "17.3.K-2.A"
+    ],
+    "skill": "needs-wants",
+    "prompt": "You are writing a story on paper. Which tool do you need?",
+    "choices": [
+      "Toy car",
+      "Ball",
+      "Pencil"
+    ],
+    "answer": "Pencil",
+    "feedback": "A pencil helps with this task. Needs depend on the situation.",
+    "lesson_id": "make-choices"
+  },
+  {
+    "id": "five-dollars",
+    "version": 1,
+    "title": "Numero Has Five",
+    "page": 17,
+    "standards": [
+      "17.1.K-2.B",
+      "17.3.K-2.A"
+    ],
+    "skill": "limited-resources",
+    "prompt": "Numero has $5. A book is $4 and a toy is $5. Can Numero buy both?",
+    "choices": [
+      "Yes",
+      "No"
+    ],
+    "answer": "No",
+    "feedback": "Both cost $9 together. Numero can choose either one, not both.",
+    "lesson_id": "make-choices"
+  },
+  {
+    "id": "people-work",
+    "version": 1,
+    "title": "People Work",
+    "page": 20,
+    "standards": [
+      "17.2.K-2.A",
+      "17.2.K-2.C"
+    ],
+    "skill": "work-income",
+    "prompt": "Who makes bread as part of their job?",
+    "choices": [
+      "Baker",
+      "Teacher",
+      "Builder"
+    ],
+    "answer": "Baker",
+    "feedback": "A baker makes bread.",
+    "lesson_id": "earn-and-spend"
+  },
+  {
+    "id": "money-in-out",
+    "version": 1,
+    "title": "Money In, Money Out",
+    "page": 25,
+    "standards": [
+      "17.3.K-2.C"
+    ],
+    "skill": "cash-flow",
+    "prompt": "You buy a $1 pencil. Is money coming in or going out?",
+    "choices": [
+      "In",
+      "Out"
+    ],
+    "answer": "Out",
+    "feedback": "Spending sends money out.",
+    "lesson_id": "earn-and-spend"
+  },
+  {
+    "id": "price-detective",
+    "version": 1,
+    "title": "Which Price Is Less?",
+    "page": 27,
+    "standards": [
+      "17.3.K-2.A"
+    ],
+    "skill": "compare-prices",
+    "prompt": "The same pencil costs $2 at one shop and $3 at another. Which price is lower?",
+    "choices": [
+      "$2",
+      "$3"
+    ],
+    "answer": "$2",
+    "feedback": "Two dollars is less than three dollars.",
+    "lesson_id": "earn-and-spend"
+  },
+  {
+    "id": "goal-path",
+    "version": 1,
+    "title": "Color My Goal Path",
+    "page": 32,
+    "standards": [
+      "17.1.K-2.A",
+      "CC.2.1.1.B.1"
+    ],
+    "skill": "save-goal",
+    "prompt": "You save $1 each day for five days. How much have you saved?",
+    "choices": [
+      "$1",
+      "$4",
+      "$5"
+    ],
+    "answer": "$5",
+    "feedback": "Five groups of one dollar make five dollars.",
+    "lesson_id": "save-and-share"
+  },
+  {
+    "id": "money-plan",
+    "version": 1,
+    "title": "My Money Plan",
+    "page": 34,
+    "standards": [
+      "17.3.K-2.D",
+      "CC.2.2.1.A.1"
+    ],
+    "skill": "budget-plan",
+    "prompt": "You have $6. Spend $2 and save $3. How much can you share if you use all six dollars?",
+    "choices": [
+      "$1",
+      "$2",
+      "$3"
+    ],
+    "answer": "$1",
+    "feedback": "Two plus three plus one equals six.",
+    "lesson_id": "save-and-share"
+  },
+  {
+    "id": "bank",
+    "version": 1,
+    "title": "Put In and Take Out",
+    "page": 38,
+    "standards": [
+      "17.1.K-2.F",
+      "CC.2.2.1.A.1"
+    ],
+    "skill": "banking-intro",
+    "prompt": "Start with $5 in a pretend account. Put in $2, then take out $3. What is left?",
+    "choices": [
+      "$4",
+      "$7",
+      "$10"
+    ],
+    "answer": "$4",
+    "feedback": "Five plus two is seven. Seven minus three is four.",
+    "lesson_id": "save-and-share"
+  },
+  {
+    "id": "safe-money",
+    "version": 1,
+    "title": "Safe or Risky?",
+    "page": 43,
+    "standards": [
+      "17.5.K-2.A",
+      "17.5.K-2.B"
+    ],
+    "skill": "risk-awareness",
+    "prompt": "Which is a safer way to carry pretend money?",
+    "choices": [
+      "Closed pouch",
+      "Loose in your hand"
+    ],
+    "answer": "Closed pouch",
+    "feedback": "A closed pouch helps keep money from falling out.",
+    "lesson_id": "play-the-shop"
+  },
+  {
+    "id": "private-info",
+    "version": 1,
+    "title": "Private Information",
+    "page": 44,
+    "standards": [
+      "17.5.K-2.H"
+    ],
+    "skill": "privacy-safety",
+    "prompt": "Which should you keep private from strangers?",
+    "choices": [
+      "Favorite color",
+      "Password"
+    ],
+    "answer": "Password",
+    "feedback": "Keep passwords private. Ask a trusted adult for help if someone requests one.",
+    "lesson_id": "play-the-shop"
+  },
+  {
+    "id": "coin-values",
+    "version": 1,
+    "title": "Meet the Coins",
+    "page": 4,
+    "standards": [
+      "Coin recognition: enrichment"
+    ],
+    "skill": "coin-values",
+    "prompt": "Which coin is worth 5 cents?",
+    "choices": [
+      "Penny",
+      "Nickel",
+      "Dime"
+    ],
+    "answer": "Nickel",
+    "feedback": "A nickel is worth 5 cents.",
+    "lesson_id": "meet-money",
+    "interaction": {
+      "type": "choice"
+    }
+  },
+  {
+    "id": "number-path",
+    "version": 1,
+    "title": "Money Number Path",
+    "page": 9,
+    "standards": [
+      "CC.2.1.1.B.1"
+    ],
+    "skill": "count-forward",
+    "prompt": "What number comes after 16?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "answer": "17",
+    "feedback": "Count forward one number at a time: 16, then 17.",
+    "lesson_id": "meet-money",
+    "interaction": {
+      "type": "number",
+      "min": 0,
+      "max": 20,
+      "unit": "number"
+    }
+  },
+  {
+    "id": "ten-and-ones",
+    "version": 1,
+    "title": "A Ten and Some Ones",
+    "page": 10,
+    "standards": [
+      "CC.2.1.1.B.2"
+    ],
+    "skill": "count-pennies",
+    "prompt": "Build one group of ten pennies and three more. How many cents?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "answer": "13",
+    "feedback": "Ten pennies and three more make thirteen cents.",
+    "lesson_id": "meet-money",
+    "interaction": {
+      "type": "tokens",
+      "count": 15,
+      "token_label": "penny",
+      "token_value": 1,
+      "unit": "pennies"
+    }
+  },
+  {
+    "id": "money-check",
+    "version": 1,
+    "title": "My Money Check",
+    "page": 13,
+    "standards": [
+      "CC.2.2.1.A.1",
+      "CC.2.1.1.B.1"
+    ],
+    "skill": "add-money",
+    "prompt": "Build 9 pennies to show 6 pennies and 3 more. How many cents?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": "9",
+    "feedback": "Six cents plus three cents is nine cents.",
+    "lesson_id": "meet-money",
+    "interaction": {
+      "type": "tokens",
+      "count": 9,
+      "token_label": "penny",
+      "token_value": 1,
+      "unit": "pennies"
+    }
+  },
+  {
+    "id": "fair-share",
+    "version": 1,
+    "title": "A Choice for Our Class",
+    "page": 18,
+    "standards": [
+      "6.1.K-2.B"
+    ],
+    "skill": "sharing",
+    "prompt": "Four children have two glue sticks. Which is a fair plan?",
+    "choices": [
+      "Take turns using the glue sticks.",
+      "One child keeps both all day.",
+      "Hide the glue sticks."
+    ],
+    "answer": "Take turns using the glue sticks.",
+    "feedback": "Taking turns lets everyone have a chance to use limited supplies.",
+    "lesson_id": "make-choices",
+    "interaction": {
+      "type": "choice"
+    }
+  },
+  {
+    "id": "save-choice",
+    "version": 1,
+    "title": "Friends and Money Choices",
+    "page": 19,
+    "standards": [
+      "17.1.K-2.C",
+      "17.3.K-2.A"
+    ],
+    "skill": "save-goal",
+    "prompt": "A friend wants a toy. You are saving for your own goal. What can you say?",
+    "choices": [
+      "I choose to save for my goal.",
+      "You must choose what I choose.",
+      "I will take your toy."
+    ],
+    "answer": "I choose to save for my goal.",
+    "feedback": "You can make your own choice and speak kindly about it.",
+    "lesson_id": "make-choices",
+    "interaction": {
+      "type": "choice"
+    }
+  },
+  {
+    "id": "work-skills",
+    "version": 1,
+    "title": "Skills for a Job",
+    "page": 21,
+    "standards": [
+      "17.2.K-2.C"
+    ],
+    "skill": "work-income",
+    "prompt": "What can help a worker learn a skill for a job?",
+    "choices": [
+      "Practice and learn with help.",
+      "Never try the skill.",
+      "Guess without learning."
+    ],
+    "answer": "Practice and learn with help.",
+    "feedback": "People can learn and practice skills for different kinds of work.",
+    "lesson_id": "earn-and-spend",
+    "interaction": {
+      "type": "choice"
+    }
+  },
+  {
+    "id": "community-shop",
+    "version": 1,
+    "title": "Shops in My Community",
+    "page": 22,
+    "standards": [
+      "6.2.K-2.H"
+    ],
+    "skill": "businesses",
+    "prompt": "Which shop is likely to sell bread?",
+    "choices": [
+      "Bakery",
+      "Barber shop",
+      "Bookstore"
+    ],
+    "answer": "Bakery",
+    "feedback": "A bakery makes or sells bread.",
+    "lesson_id": "earn-and-spend",
+    "interaction": {
+      "type": "choice"
+    }
+  },
+  {
+    "id": "bookmark-sales",
+    "version": 1,
+    "title": "Bookmark Shop Math",
+    "page": 24,
+    "standards": [
+      "CC.2.2.1.A.1",
+      "17.2.K-2.G",
+      "17.3.K-2.C"
+    ],
+    "skill": "cash-flow",
+    "prompt": "Three $1 bookmarks are sold, then two more. How many dollars came in?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "5",
+    "feedback": "Three dollars plus two dollars equals five dollars received.",
+    "lesson_id": "earn-and-spend",
+    "interaction": {
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "unit": "dollars"
+    }
+  },
+  {
+    "id": "one-dollar-bills",
+    "version": 1,
+    "title": "A One-Dollar Shop",
+    "page": 26,
+    "standards": [
+      "CC.2.1.1.B.1",
+      "17.3.K-2.A"
+    ],
+    "skill": "count-dollars",
+    "prompt": "Use $1 bills to make $4. How many bills do you need?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "4",
+    "feedback": "Four one-dollar bills make four dollars.",
+    "lesson_id": "earn-and-spend",
+    "interaction": {
+      "type": "tokens",
+      "count": 6,
+      "token_label": "$1 bill",
+      "token_value": 1,
+      "unit": "dollars"
+    }
+  },
+  {
+    "id": "add-prices",
+    "version": 1,
+    "title": "Two Things at the Shop",
+    "page": 28,
+    "standards": [
+      "CC.2.2.1.A.1",
+      "17.3.K-2.C"
+    ],
+    "skill": "add-money",
+    "prompt": "A pencil costs $2 and an eraser costs $1. What is the total?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "3",
+    "feedback": "Two dollars plus one dollar equals three dollars.",
+    "lesson_id": "earn-and-spend",
+    "interaction": {
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "unit": "dollars"
+    }
+  },
+  {
+    "id": "money-left",
+    "version": 1,
+    "title": "What Money Is Left?",
+    "page": 29,
+    "standards": [
+      "CC.2.2.1.A.1",
+      "17.3.K-2.C"
+    ],
+    "skill": "subtract-money",
+    "prompt": "Start with $10 and spend $3 on a ball. How many dollars are left?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "7",
+    "feedback": "Ten dollars minus three dollars leaves seven dollars.",
+    "lesson_id": "earn-and-spend",
+    "interaction": {
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "unit": "dollars"
+    }
+  },
+  {
+    "id": "small-goal",
+    "version": 1,
+    "title": "My Small Savings Goal",
+    "page": 31,
+    "standards": [
+      "17.1.K-2.A",
+      "17.4.K-2.B"
+    ],
+    "skill": "save-goal",
+    "prompt": "What is one small step toward a $5 goal?",
+    "choices": [
+      "Save $1 at a time.",
+      "Spend the goal money right away.",
+      "Stop counting the money."
+    ],
+    "answer": "Save $1 at a time.",
+    "feedback": "Small steps can help someone make progress toward a goal.",
+    "lesson_id": "save-and-share",
+    "interaction": {
+      "type": "choice"
+    }
+  },
+  {
+    "id": "saving-story",
+    "version": 1,
+    "title": "Saving Story",
+    "page": 33,
+    "standards": [
+      "CC.2.2.1.A.1",
+      "17.4.K-2.B",
+      "17.4.K-2.C"
+    ],
+    "skill": "save-goal",
+    "prompt": "Mia has $2 and saves $3 more. How many dollars does she have?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "5",
+    "feedback": "Two dollars plus three dollars is five dollars.",
+    "lesson_id": "save-and-share",
+    "interaction": {
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "unit": "dollars"
+    }
+  },
+  {
+    "id": "safe-place",
+    "version": 1,
+    "title": "A Safe Place for Money",
+    "page": 36,
+    "standards": [
+      "17.4.K-2.C"
+    ],
+    "skill": "money-safety",
+    "prompt": "Where could a child ask a trusted adult about keeping savings?",
+    "choices": [
+      "A safe account or a secure place.",
+      "An open pocket near water.",
+      "Somewhere everyone can take it."
+    ],
+    "answer": "A safe account or a secure place.",
+    "feedback": "A trusted adult can help choose a safe way to keep money.",
+    "lesson_id": "save-and-share",
+    "interaction": {
+      "type": "choice"
+    }
+  },
+  {
+    "id": "bank-help",
+    "version": 1,
+    "title": "A Visit to the Bank",
+    "page": 37,
+    "standards": [
+      "17.1.K-2.F",
+      "6.4.K-2.D"
+    ],
+    "skill": "banking-intro",
+    "prompt": "What can people do with a bank account?",
+    "choices": [
+      "Save money and keep track of it.",
+      "Make money appear from nowhere.",
+      "Turn pretend money into real money."
+    ],
+    "answer": "Save money and keep track of it.",
+    "feedback": "People can use accounts to keep and track savings.",
+    "lesson_id": "save-and-share",
+    "interaction": {
+      "type": "choice"
+    }
+  },
+  {
+    "id": "share-useful",
+    "version": 1,
+    "title": "Share Something Useful",
+    "page": 39,
+    "standards": [
+      "17.3.K-2.M"
+    ],
+    "skill": "sharing",
+    "prompt": "What is a helpful first step before giving items to a group?",
+    "choices": [
+      "Ask what is needed.",
+      "Give items without checking.",
+      "Take items away."
+    ],
+    "answer": "Ask what is needed.",
+    "feedback": "Checking first can help people share useful items.",
+    "lesson_id": "save-and-share",
+    "interaction": {
+      "type": "choice"
+    }
+  },
+  {
+    "id": "sharing-chart",
+    "version": 1,
+    "title": "Our Sharing Chart",
+    "page": 40,
+    "standards": [
+      "CC.2.4.1.A.4",
+      "17.3.K-2.M"
+    ],
+    "skill": "data-literacy",
+    "prompt": "A chart shows 4 books and 2 coats. How many more books than coats?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "2",
+    "feedback": "Four books minus two coats equals two more books.",
+    "lesson_id": "save-and-share",
+    "interaction": {
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "unit": "items"
+    }
+  },
+  {
+    "id": "borrow-first",
+    "version": 1,
+    "title": "Borrow and Return",
+    "page": 41,
+    "standards": [
+      "17.6.K-2.A"
+    ],
+    "skill": "responsibility",
+    "prompt": "What should you do first if you want to borrow a book?",
+    "choices": [
+      "Ask permission.",
+      "Take it without asking.",
+      "Keep it forever."
+    ],
+    "answer": "Ask permission.",
+    "feedback": "Ask permission, care for the item, then return it as agreed.",
+    "lesson_id": "save-and-share",
+    "interaction": {
+      "type": "choice"
+    }
+  },
+  {
+    "id": "borrow-return",
+    "version": 1,
+    "title": "Is Borrowing a Good Choice?",
+    "page": 42,
+    "standards": [
+      "17.6.K-2.E",
+      "17.6.K-2.A"
+    ],
+    "skill": "responsibility",
+    "prompt": "You borrowed a book and finished using it. What should you do?",
+    "choices": [
+      "Return it as agreed.",
+      "Keep it without asking.",
+      "Leave it where it may get damaged."
+    ],
+    "answer": "Return it as agreed.",
+    "feedback": "Returning a borrowed item shows care and responsibility.",
+    "lesson_id": "save-and-share",
+    "interaction": {
+      "type": "choice"
+    }
+  },
+  {
+    "id": "play-money",
+    "version": 1,
+    "title": "My Pretend Shop Money",
+    "page": 45,
+    "standards": [
+      "CC.2.1.1.B.1"
+    ],
+    "skill": "count-dollars",
+    "prompt": "Count the pretend $1 bills. How many dollars are there?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "10",
+    "feedback": "Ten $1 bills make ten pretend dollars.",
+    "lesson_id": "play-the-shop",
+    "interaction": {
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "unit": "dollars"
+    }
+  },
+  {
+    "id": "class-shop",
+    "version": 1,
+    "title": "The Class Shop",
+    "page": 46,
+    "standards": [
+      "17.3.K-2.A",
+      "17.3.K-2.C",
+      "CC.2.2.1.A.1"
+    ],
+    "skill": "budget-plan",
+    "prompt": "Start with $10. A book costs $4. If you buy it, how much cash is left?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "6",
+    "feedback": "Ten dollars minus four dollars leaves six dollars.",
+    "lesson_id": "play-the-shop",
+    "interaction": {
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "unit": "dollars"
+    }
+  },
+  {
+    "id": "shop-save-share",
+    "version": 1,
+    "title": "Save and Share at the Shop",
+    "page": 47,
+    "standards": [
+      "17.3.K-2.D",
+      "CC.2.2.1.A.1"
+    ],
+    "skill": "budget-plan",
+    "prompt": "You have $6. Save $2 and share $1. How much cash is left?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "3",
+    "feedback": "Six dollars minus two saved and one shared leaves three dollars.",
+    "lesson_id": "play-the-shop",
+    "interaction": {
+      "type": "number",
+      "min": 0,
+      "max": 6,
+      "unit": "dollars"
+    }
+  },
+  {
+    "id": "shop-check",
+    "version": 1,
+    "title": "My Shop Story",
+    "page": 48,
+    "standards": [
+      "17.3.K-2.C",
+      "17.3.K-2.D",
+      "CC.2.2.1.A.1"
+    ],
+    "skill": "budget-plan",
+    "prompt": "Start with $10. Spend $4, save $2, and share $1. How much cash remains?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "3",
+    "feedback": "Check the plan: $4 + $2 + $1 + $3 = $10.",
+    "lesson_id": "play-the-shop",
+    "interaction": {
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "unit": "dollars"
+    }
+  },
+  {
+    "id": "final-count",
+    "version": 1,
+    "title": "I Can Make It Make Cents!",
+    "page": 49,
+    "standards": [
+      "CC.2.2.1.A.1",
+      "17.1.K-2.A",
+      "17.3.K-2.A",
+      "17.4.K-2.C"
+    ],
+    "skill": "add-money",
+    "prompt": "Count 4 pennies and 3 more pennies. How many cents?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "7",
+    "feedback": "Four cents plus three cents is seven cents.",
+    "lesson_id": "play-the-shop",
+    "interaction": {
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "unit": "cents"
+    }
+  }
+]

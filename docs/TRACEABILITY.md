@@ -15,7 +15,7 @@ Source priority: supplied PRD for functional scope; master prompt for architectu
 | PRD 26–33, prompt 43–48 | Foundation and documentation, local commands, synthetic practice | Complete vertical slice and phase gate reviews |
 
 ## Workbook mapping
-See `public/content/grade1-practice-v1.json` for every question's page, skill, source alignment string and instructional feedback. Draft content adapted from pages 3, 5, 7, 8, 11, 12, 14, 16, 17, 20, 25, 27, 32, 34, 38, 43, 44. Page 7 ten-frame informs the visual counting interaction. Pages 45–48 inspire the separate standalone shop preview. Workbook codes are not verified official mappings. Open-response, drawing and roleplay items require accessible teacher-reviewed rubric workflows, not automatic correctness claims.
+The v0.4.3 baseline stored the original 17 items in `public/content/grade1-practice-v1.json`. v0.5 moves answer-bearing activity definitions to `src/content/grade1-practice-v1.json` so the browser cannot fetch the answer catalog as a public static file. Draft workbook codes remain supplied labels, not verified official mappings. Open-response, drawing and roleplay items require accessible teacher-reviewed rubric workflows, not automatic correctness claims.
 
 ## Tests / evidence
 - `node --test tests/*.test.mjs` executed: five tests passed (palette token contrast, theme fallback, item data integrity, seed presence, worker cache policy). These are narrow unit/static checks, not a WCAG or security certification.
@@ -37,3 +37,12 @@ The foundation results above record their original verification date and scope. 
 | I, J · master 9, 39–41 | Workspace routing, scoped preference, central MFA policy, operator-only windows | Unit tests, direct RPC policies, authenticated browser tests and TOTP |
 | K, L · PRD 7–10, 15–17 | Existing Money Map, teacher tools, assignments, private rounds, shared feedback, public fallback | Local practice, assignments, family isolation and browser checks. No new curricula or private offline cache |
 | Delivery · master 45–48 | Package, health, versioned migration, operations, reversible code patch | Release manifest and independent reconstruction. No deployment or production certification |
+
+
+## v0.5.0 learning slice
+
+| Workbook scope | Implementation | Remaining gate |
+|---|---|---|
+| Grade 1 pages 3–49; existing 17 items plus new workbook exercises | Five guided lesson paths, number stepper and selectable coin/bill manipulatives; 42 versioned practice activities can be used in the learner Money Map and teacher assignments | Educator review of wording and supplied standards labels, live database migration on isolated local Supabase, authenticated device/browser acceptance |
+
+New practice IDs are inserted by the additive v0.5 migration. Existing item IDs, version 1 answers, and historical responses are preserved. Numeric/manipulative answers remain server-checked against the private practice-item response set; exercise controls are presentation only. The lesson framework shows launch, teaching points, worked model, practice and reflection, but does not claim lesson completion or mastery. Activities remain draft workbook practice. No private responses are stored offline.
